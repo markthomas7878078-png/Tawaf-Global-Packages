@@ -1,0 +1,2681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAWAF GLOBAL — PROMOTIONAL UMRAH PACKAGE</title>
+
+  <!-- Google Fonts: Cinzel & Playfair Display (Headings) + Plus Jakarta Sans (Body/UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#0A422E',
+            emeraldDark: '#062D1F',
+            emeraldSoft: '#EFF5F2',
+            goldWarm: '#C99A3B',
+            goldBright: '#E5C169',
+            ivoryBg: '#FAF8F3',
+            borderSand: '#E5DEC9',
+            charcoal: '#1B2622',
+          },
+          fontFamily: {
+            display: ['Cinzel', 'Georgia', 'serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- jsPDF for 100% Client-Side Multi-Page PDF Generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #FAF8F3;
+      color: #1B2622;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    .gold-shimmer-border {
+      border-image: linear-gradient(90deg, #C99A3B, #E5C169, #C99A3B) 1;
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #previewPrintArea, #previewPrintArea * { visibility: visible; }
+      #previewPrintArea {
+        position: absolute; left: 0; top: 0; width: 100%;
+        box-shadow: none !important; margin: 0 !important; padding: 0 !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-goldWarm/25 selection:text-emeraldDark">
+
+  <!-- ==================== STICKY TOP HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-emeraldDark text-white shadow-xl border-b-2 border-goldWarm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3.5">
+        <div id="headerLogoContainer" class="w-12 h-12 rounded-xl bg-emeraldDeep border border-goldWarm/70 flex items-center justify-center overflow-hidden shrink-0 shadow-md">
+          <!-- Populated on startup with high-DPI Tawaf Global logo -->
+        </div>
+        <div>
+          <h1 class="font-display text-xl sm:text-2xl font-bold tracking-widest text-white leading-tight">
+            TAWAF GLOBAL
+          </h1>
+          <p class="text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-goldBright">
+            PROMOTIONAL UMRAH PACKAGE
+          </p>
+        </div>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" id="btnPreview" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-goldWarm/60 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+          <svg class="w-4 h-4 text-goldBright" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+          <span>Preview Package</span>
+        </button>
+
+        <button type="button" id="btnDownloadPdf" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-goldWarm to-goldBright hover:brightness-105 text-emeraldDark font-bold text-xs sm:text-sm shadow-md transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span>Download PDF</span>
+        </button>
+
+        <button type="button" id="btnOpenAssetsModal" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-emeraldDeep/80 hover:bg-emeraldDeep border border-white/15 text-white/90 text-xs font-medium transition cursor-pointer" title="Optional: Replace Banner or Logo">
+          <svg class="w-4 h-4 text-goldBright" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span class="hidden md:inline">Brand Assets</span>
+        </button>
+
+        <button type="button" id="btnOpenHostingModal" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-emeraldDeep/80 hover:bg-emeraldDeep border border-white/15 text-white/90 text-xs font-medium transition cursor-pointer" title="Hosting & Local Setup">
+          <svg class="w-4 h-4 text-goldBright" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span class="hidden md:inline">Hosting</span>
+        </button>
+
+        <button type="button" id="btnClearForm" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-transparent hover:bg-red-900/40 border border-white/20 text-white/90 hover:text-white text-xs font-medium transition cursor-pointer" title="Start Fresh / Clear Form">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          <span class="hidden sm:inline">Start Fresh</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO BANNER SHOWCASE ==================== -->
+  <div class="max-w-5xl w-full mx-auto px-4 sm:px-6 pt-6">
+    <div id="heroBannerContainer" class="w-full rounded-2xl overflow-hidden shadow-lg border-2 border-goldWarm/50 bg-emeraldDark">
+      <!-- Populated with high-DPI Tawaf Global banner -->
+    </div>
+  </div>
+
+  <!-- ==================== MAIN FORM CONTAINER ==================== -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Privacy & Session Bar -->
+    <div class="bg-emeraldSoft border border-emeraldDeep/15 rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-charcoal/85">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-emeraldDeep shrink-0"></span>
+        <span><strong>100% Private Browser Session:</strong> No database, login, or server uploads. Everything stays on your device.</span>
+      </div>
+      <span class="text-emeraldDeep font-semibold shrink-0">Only fields marked <span class="text-red-600">*</span> are required</span>
+    </div>
+
+    <form id="packageForm" novalidate class="space-y-6">
+
+      <!-- SECTION 1: CUSTOMER & PASSENGER DETAILS -->
+      <section class="bg-white border border-borderSand rounded-2xl shadow-sm p-5 sm:p-6">
+        <div class="flex items-center justify-between border-b border-borderSand pb-3 mb-5">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-goldWarm">Step 01</span>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-emeraldDeep">Customer &amp; Passenger Details</h2>
+          </div>
+          <div class="bg-emeraldDark text-white px-4 py-2 rounded-xl text-center border border-goldWarm/60 shadow-sm">
+            <span class="block text-[10px] uppercase tracking-widest text-goldBright">Total Passengers</span>
+            <span id="displayTotalPassengers" class="text-xl font-bold leading-tight">2</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+          <div>
+            <label for="customerName" class="block text-sm font-semibold text-charcoal mb-1">
+              Customer's Complete Name <span class="text-red-600">*</span>
+            </label>
+            <input type="text" id="customerName" required placeholder="e.g., Muhammad Abdullah Khan" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSand bg-ivoryBg/50 focus:bg-white focus:border-emeraldDeep focus:ring-2 focus:ring-emeraldDeep/15 outline-none transition text-sm" />
+            <p id="errCustomerName" class="hidden text-xs text-red-600 mt-1">Please enter the customer's complete name.</p>
+          </div>
+
+          <div>
+            <label for="customerPhone" class="block text-sm font-semibold text-charcoal mb-1">
+              Customer's Phone Number <span class="text-red-600">*</span>
+            </label>
+            <input type="tel" id="customerPhone" required placeholder="e.g., +1 (555) 234-5678" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSand bg-ivoryBg/50 focus:bg-white focus:border-emeraldDeep focus:ring-2 focus:ring-emeraldDeep/15 outline-none transition text-sm" />
+            <p id="errCustomerPhone" class="hidden text-xs text-red-600 mt-1">Please enter the customer's phone number.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-emeraldSoft/70 border border-emeraldDeep/15 rounded-xl p-3.5">
+            <label for="countAdults" class="block text-xs font-bold uppercase tracking-wider text-emeraldDeep mb-1.5">Number of Adults</label>
+            <input type="number" id="countAdults" min="0" step="1" value="2" class="w-full px-3 py-2 rounded-lg border border-borderSand bg-white focus:border-emeraldDeep outline-none text-sm font-bold text-charcoal" />
+          </div>
+          <div class="bg-emeraldSoft/70 border border-emeraldDeep/15 rounded-xl p-3.5">
+            <label for="countYouth" class="block text-xs font-bold uppercase tracking-wider text-emeraldDeep mb-1.5">Number of Youth</label>
+            <input type="number" id="countYouth" min="0" step="1" value="0" class="w-full px-3 py-2 rounded-lg border border-borderSand bg-white focus:border-emeraldDeep outline-none text-sm font-bold text-charcoal" />
+          </div>
+          <div class="bg-emeraldSoft/70 border border-emeraldDeep/15 rounded-xl p-3.5">
+            <label for="countChildren" class="block text-xs font-bold uppercase tracking-wider text-emeraldDeep mb-1.5">Number of Children</label>
+            <input type="number" id="countChildren" min="0" step="1" value="0" class="w-full px-3 py-2 rounded-lg border border-borderSand bg-white focus:border-emeraldDeep outline-none text-sm font-bold text-charcoal" />
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: WHY CHOOSE US & HADITH (Included Automatically) -->
+      <section class="bg-white border border-borderSand rounded-2xl shadow-sm overflow-hidden">
+        <button type="button" id="toggleIntroPanel" class="w-full px-5 sm:px-6 py-4 flex items-center justify-between hover:bg-emeraldSoft/40 transition text-left cursor-pointer">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-goldWarm">Included Automatically on Every Package</span>
+            <h2 class="font-display text-xl font-bold text-emeraldDeep">Why Choose Us &amp; Hadith</h2>
+          </div>
+          <svg id="introChevron" class="w-5 h-5 text-emeraldDeep transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+
+        <div id="introPanelBody" class="hidden px-5 sm:px-6 pb-6 border-t border-borderSand pt-4 space-y-5">
+          <!-- Hadith Box -->
+          <div class="bg-gradient-to-br from-emeraldDark to-emeraldDeep text-white rounded-2xl p-5 text-center border-2 border-goldWarm/70 shadow-sm space-y-2">
+            <p class="font-display text-sm tracking-wider text-goldBright">The Messenger of Allah ﷺ said:</p>
+            <p class="font-serif italic text-lg sm:text-xl text-white leading-relaxed">
+              “An ‘Umrah is an expiation for the sins committed between it and the previous ‘Umrah. And the reward for an accepted Hajj is nothing less than Paradise.”
+            </p>
+            <div class="max-w-md mx-auto pt-2 text-left">
+              <label for="hadithSource" class="block text-[11px] font-medium text-goldBright/90 mb-1">
+                Hadith Source (optional — leave blank unless you wish to display a verified source)
+              </label>
+              <input type="text" id="hadithSource" placeholder="Leave blank for no source attribution" class="w-full px-3 py-2 rounded-lg border border-goldWarm/40 bg-white/10 text-white placeholder-white/50 focus:bg-white/20 outline-none text-xs" />
+            </div>
+          </div>
+
+          <!-- Why Choose Us Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-xl bg-emeraldSoft/60 border border-emeraldDeep/15">
+              <strong class="text-emeraldDeep block mb-0.5">✦ Travel with Confidence</strong>
+              <span class="text-charcoal/85">Choose a trusted travel partner committed to thoughtful planning and exceptional service throughout your journey.</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-emeraldSoft/60 border border-emeraldDeep/15">
+              <strong class="text-emeraldDeep block mb-0.5">✦ Integrity You Can Rely On</strong>
+              <span class="text-charcoal/85">We conduct our business with honesty, transparency, and respect.</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-emeraldSoft/60 border border-emeraldDeep/15">
+              <strong class="text-emeraldDeep block mb-0.5">✦ Service Built Around You</strong>
+              <span class="text-charcoal/85">Your trust matters to us. We listen to your needs and work hard to make every step of your experience smooth and reassuring.</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-emeraldSoft/60 border border-emeraldDeep/15">
+              <strong class="text-emeraldDeep block mb-0.5">✦ Support Around the Clock</strong>
+              <span class="text-charcoal/85">Our team is available online 24/7 to answer your questions with prompt, clear, and helpful guidance.</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-emeraldSoft/60 border border-emeraldDeep/15 md:col-span-2">
+              <strong class="text-emeraldDeep block mb-0.5">✦ Care in Every Detail</strong>
+              <span class="text-charcoal/85">We uphold high standards of service and treat your Umrah journey with the care and respect it deserves. We also work to offer meaningful value, helping you make the most of your pilgrimage.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: PACKAGE INCLUSIONS -->
+      <section class="bg-white border border-borderSand rounded-2xl shadow-sm p-5 sm:p-6">
+        <div class="border-b border-borderSand pb-3 mb-5">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-goldWarm">Step 02</span>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-emeraldDeep">Package Inclusions</h2>
+          <p class="text-xs text-charcoal/70 mt-0.5">Select the services included in this package. Only checked items appear in the Preview and PDF.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <label class="flex items-center gap-3 p-3.5 rounded-xl border-2 border-borderSand bg-ivoryBg/40 hover:border-goldWarm cursor-pointer transition select-none has-[:checked]:border-emeraldDeep has-[:checked]:bg-emeraldSoft/70">
+            <input type="checkbox" id="incFlights" class="peer sr-only" checked />
+            <span class="w-6 h-6 rounded-lg border-2 border-borderSand bg-white peer-checked:bg-emeraldDeep peer-checked:border-emeraldDeep flex items-center justify-center transition shrink-0">
+              <svg class="w-4 h-4 text-goldBright opacity-0 peer-checked:opacity-100 transition" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </span>
+            <div>
+              <span class="block text-sm font-bold text-emeraldDeep">Flights</span>
+              <span class="block text-[11px] text-charcoal/65">Paste screenshot &amp; optional info</span>
+            </div>
+          </label>
+
+          <label class="flex items-center gap-3 p-3.5 rounded-xl border-2 border-borderSand bg-ivoryBg/40 hover:border-goldWarm cursor-pointer transition select-none has-[:checked]:border-emeraldDeep has-[:checked]:bg-emeraldSoft/70">
+            <input type="checkbox" id="incVisas" class="peer sr-only" />
+            <span class="w-6 h-6 rounded-lg border-2 border-borderSand bg-white peer-checked:bg-emeraldDeep peer-checked:border-emeraldDeep flex items-center justify-center transition shrink-0">
+              <svg class="w-4 h-4 text-goldBright opacity-0 peer-checked:opacity-100 transition" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </span>
+            <div>
+              <span class="block text-sm font-bold text-emeraldDeep">Visas</span>
+              <span class="block text-[11px] text-charcoal/65">Saudi Tourist or Umrah Visa</span>
+            </div>
+          </label>
+
+          <label class="flex items-center gap-3 p-3.5 rounded-xl border-2 border-borderSand bg-ivoryBg/40 hover:border-goldWarm cursor-pointer transition select-none has-[:checked]:border-emeraldDeep has-[:checked]:bg-emeraldSoft/70">
+            <input type="checkbox" id="incAccommodation" class="peer sr-only" checked />
+            <span class="w-6 h-6 rounded-lg border-2 border-borderSand bg-white peer-checked:bg-emeraldDeep peer-checked:border-emeraldDeep flex items-center justify-center transition shrink-0">
+              <svg class="w-4 h-4 text-goldBright opacity-0 peer-checked:opacity-100 transition" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </span>
+            <div>
+              <span class="block text-sm font-bold text-emeraldDeep">Accommodation in Mecca and Madinah</span>
+              <span class="block text-[11px] text-charcoal/65">Makkah &amp; Madinah hotels</span>
+            </div>
+          </label>
+
+          <label class="flex items-center gap-3 p-3.5 rounded-xl border-2 border-borderSand bg-ivoryBg/40 hover:border-goldWarm cursor-pointer transition select-none has-[:checked]:border-emeraldDeep has-[:checked]:bg-emeraldSoft/70">
+            <input type="checkbox" id="incTransport" class="peer sr-only" />
+            <span class="w-6 h-6 rounded-lg border-2 border-borderSand bg-white peer-checked:bg-emeraldDeep peer-checked:border-emeraldDeep flex items-center justify-center transition shrink-0">
+              <svg class="w-4 h-4 text-goldBright opacity-0 peer-checked:opacity-100 transition" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </span>
+            <div>
+              <span class="block text-sm font-bold text-emeraldDeep">Full-loop transportation</span>
+              <span class="block text-[11px] text-charcoal/65">Routes, vehicles &amp; Ziarats</span>
+            </div>
+          </label>
+
+          <label class="flex items-center gap-3 p-3.5 rounded-xl border-2 border-borderSand bg-ivoryBg/40 hover:border-goldWarm cursor-pointer transition select-none has-[:checked]:border-emeraldDeep has-[:checked]:bg-emeraldSoft/70">
+            <input type="checkbox" id="incSupport" class="peer sr-only" checked />
+            <span class="w-6 h-6 rounded-lg border-2 border-borderSand bg-white peer-checked:bg-emeraldDeep peer-checked:border-emeraldDeep flex items-center justify-center transition shrink-0">
+              <svg class="w-4 h-4 text-goldBright opacity-0 peer-checked:opacity-100 transition" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </span>
+            <div>
+              <span class="block text-sm font-bold text-emeraldDeep">24/7 service support</span>
+              <span class="block text-[11px] text-charcoal/65">Round-the-clock assistance</span>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <!-- SECTION 4: FLIGHT DETAILS (Paste & Crop First, All Fields Optional) -->
+      <section id="sectionFlights" class="bg-white border border-borderSand rounded-2xl shadow-sm p-5 sm:p-6 space-y-5">
+        <div class="border-b border-borderSand pb-3">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-goldWarm">Flight Itinerary • All Fields Optional</span>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-emeraldDeep">Flight Details</h2>
+          <p class="text-xs text-charcoal/70 mt-0.5">Simply paste your cropped flight screenshot directly below (Ctrl+V / Cmd+V). Optional text fields are collapsed below if needed.</p>
+        </div>
+
+        <!-- PRIMARY PASTE & CROP ZONE -->
+        <div id="flightPasteZone" tabindex="0" class="group relative rounded-2xl border-2 border-dashed border-goldWarm bg-emeraldSoft/50 hover:bg-emeraldSoft/80 focus:border-emeraldDeep focus:ring-4 focus:ring-goldWarm/20 p-6 text-center transition outline-none cursor-pointer">
+          <div class="flex flex-col items-center justify-center gap-2">
+            <div class="w-12 h-12 rounded-2xl bg-emeraldDeep text-goldBright flex items-center justify-center shadow-sm">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            </div>
+            <p class="text-sm sm:text-base font-bold text-emeraldDeep">
+              Click here and press <kbd class="px-2 py-0.5 rounded bg-white border border-borderSand text-xs font-mono shadow-xs">Ctrl+V</kbd> (or <kbd class="px-2 py-0.5 rounded bg-white border border-borderSand text-xs font-mono shadow-xs">Cmd+V</kbd>) to directly paste your cropped flight screenshot
+            </p>
+            <p class="text-xs text-charcoal/70">
+              Supports multiple pasted images • You can also crop any pasted screenshot right inside the app, or drag &amp; drop an image
+            </p>
+            <label class="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-ivoryBg border border-borderSand text-emeraldDeep text-xs font-semibold shadow-xs cursor-pointer transition">
+              <span>Or Browse Image File</span>
+              <input type="file" id="inputFlightFile" accept="image/png,image/jpeg,image/webp" multiple class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Pasted Flight Screenshots Gallery -->
+        <div id="flightImagesGallery" class="space-y-3"></div>
+
+        <!-- OPTIONAL COLLAPSIBLE FLIGHT TEXT FIELDS -->
+        <div class="border border-borderSand rounded-xl overflow-hidden">
+          <button type="button" id="toggleFlightTextFields" class="w-full px-4 py-3 bg-ivoryBg/70 hover:bg-ivoryBg flex items-center justify-between text-left cursor-pointer">
+            <span class="text-xs sm:text-sm font-semibold text-emeraldDeep">Optional: Add Flight Text Details (Airline, Airports, Dates, Baggage, Notes)</span>
+            <svg id="flightTextChevron" class="w-4 h-4 text-emeraldDeep transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+
+          <div id="flightTextFieldsBody" class="hidden p-4 bg-white border-t border-borderSand space-y-4">
+            <datalist id="airlineSuggestions">
+              <option value="Saudia"></option>
+              <option value="Emirates"></option>
+              <option value="Qatar Airways"></option>
+              <option value="Etihad"></option>
+              <option value="Turkish Airlines"></option>
+              <option value="PIA"></option>
+              <option value="Flynas"></option>
+              <option value="Airblue"></option>
+              <option value="British Airways"></option>
+              <option value="Lufthansa"></option>
+            </datalist>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-charcoal mb-1">Airline (optional)</label>
+                <input type="text" id="flightAirline" list="airlineSuggestions" placeholder="e.g., Saudia, Emirates..." class="w-full px-3 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-charcoal mb-1">Flight Number (optional)</label>
+                <input type="text" id="flightNumber" placeholder="e.g., SV 020" class="w-full px-3 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-charcoal mb-1">Custom Airline Logo (optional)</label>
+                <div class="flex items-center gap-2">
+                  <label class="flex-1 text-center px-3 py-2 rounded-lg border border-borderSand bg-ivoryBg/40 hover:bg-ivoryBg text-xs text-emeraldDeep font-medium cursor-pointer">
+                    Upload Logo
+                    <input type="file" id="inputAirlineLogo" accept="image/png,image/jpeg,image/webp" class="hidden" />
+                  </label>
+                  <div id="airlineLogoPreview" class="hidden items-center gap-1">
+                    <img id="airlineLogoImg" class="w-8 h-8 object-contain rounded border border-borderSand bg-white" />
+                    <button type="button" id="btnClearAirlineLogo" class="text-xs text-red-600 hover:underline cursor-pointer">×</button>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-charcoal mb-1">Departure Airport (optional)</label>
+                <input type="text" id="flightDepAirport" placeholder="e.g., JFK - New York" class="w-full px-3 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-charcoal mb-1">Destination Airport (optional)</label>
+                <input type="text" id="flightDestAirport" placeholder="e.g., JED - Jeddah" class="w-full px-3 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-charcoal mb-1">Baggage Allowance (optional)</label>
+                <input type="text" id="flightBaggage" placeholder="e.g., 2 x 23kg Checked + 7kg Cabin" class="w-full px-3 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-charcoal mb-1">Departure Date &amp; Time (optional)</label>
+                <input type="datetime-local" id="flightDepTime" class="w-full px-3 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-charcoal mb-1">Arrival Date &amp; Time (optional)</label>
+                <input type="datetime-local" id="flightArrTime" class="w-full px-3 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-charcoal mb-1">Connections / Stopovers (optional)</label>
+                <input type="text" id="flightConnections" placeholder="e.g., Direct or 2h layover in RUH" class="w-full px-3 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-charcoal mb-1">Flight Notes (optional)</label>
+              <textarea id="flightNotes" rows="2" placeholder="Terminal info, seat preferences, etc." class="w-full px-3 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: VISA DETAILS (Conditional) -->
+      <section id="sectionVisas" class="hidden bg-white border border-borderSand rounded-2xl shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="border-b border-borderSand pb-3">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-goldWarm">Visa Processing</span>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-emeraldDeep">Visa Details</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="flex items-center gap-3 p-3.5 rounded-xl border border-borderSand bg-ivoryBg/50 hover:border-emeraldDeep cursor-pointer">
+            <input type="radio" name="visaType" value="Saudi Tourist Visa — one-year validity" class="w-4 h-4 accent-emeraldDeep" checked />
+            <span class="text-sm font-semibold text-charcoal">Saudi Tourist Visa — one-year validity</span>
+          </label>
+          <label class="flex items-center gap-3 p-3.5 rounded-xl border border-borderSand bg-ivoryBg/50 hover:border-emeraldDeep cursor-pointer">
+            <input type="radio" name="visaType" value="Saudi Umrah Visa" class="w-4 h-4 accent-emeraldDeep" />
+            <span class="text-sm font-semibold text-charcoal">Saudi Umrah Visa</span>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="visaValidity" class="block text-xs font-medium text-charcoal mb-1">Validity Details (optional)</label>
+            <input type="text" id="visaValidity" placeholder="e.g., Multiple entry, up to 90 days stay" class="w-full px-3.5 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm" />
+          </div>
+          <div>
+            <label for="visaNotes" class="block text-xs font-medium text-charcoal mb-1">Visa Notes (optional)</label>
+            <input type="text" id="visaNotes" placeholder="Any additional visa instructions or status..." class="w-full px-3.5 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm" />
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: ACCOMMODATION (With Kaaba & Masjid-e-Nabawi Illustrations) -->
+      <section id="sectionAccommodation" class="bg-white border border-borderSand rounded-2xl shadow-sm p-5 sm:p-6 space-y-5">
+        <div class="border-b border-borderSand pb-3">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-goldWarm">Sacred Cities Stays</span>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-emeraldDeep">Accommodation in Makkah &amp; Madinah</h2>
+        </div>
+
+        <!-- MAKKAH HOTEL CARD -->
+        <div class="border-2 border-borderSand rounded-2xl overflow-hidden">
+          <button type="button" class="hotel-accordion-btn w-full px-4 py-3.5 bg-gradient-to-r from-emeraldSoft to-ivoryBg hover:brightness-98 flex items-center justify-between text-left cursor-pointer" data-target="makkahHotelBody">
+            <div class="flex items-center gap-3.5">
+              <div id="formKaabaBadge" class="w-12 h-12 rounded-xl overflow-hidden border-2 border-goldWarm/70 shadow-sm shrink-0 bg-emeraldDark"></div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-display text-lg sm:text-xl font-bold text-emeraldDeep">Makkah Hotel</span>
+                  <span id="makkahNightsBadge" class="hidden text-xs px-2.5 py-0.5 rounded-full bg-emeraldDeep text-goldBright font-semibold"></span>
+                </div>
+                <span class="text-xs text-charcoal/70">Holy City of Makkah Al-Mukarramah</span>
+              </div>
+            </div>
+            <svg class="w-5 h-5 text-emeraldDeep transition-transform rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+
+          <div id="makkahHotelBody" class="p-4 sm:p-5 bg-white space-y-4 border-t border-borderSand">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-charcoal mb-1">Hotel Name</label>
+                <input type="text" id="makkahName" placeholder="e.g., Swissôtel Al Maqam Makkah" class="w-full px-3.5 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-charcoal mb-1">Check-in Date</label>
+                <input type="date" id="makkahCheckIn" class="w-full px-3.5 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-charcoal mb-1">Check-out Date</label>
+                <input type="date" id="makkahCheckOut" class="w-full px-3.5 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm" />
+                <p id="errMakkahDates" class="hidden text-xs text-red-600 mt-1">Check-out date must be after check-in date.</p>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-charcoal mb-1">Number of Rooms</label>
+                <input type="number" id="makkahRooms" min="1" step="1" placeholder="e.g., 1" class="w-full px-3.5 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-charcoal mb-1">Meal Plan</label>
+                <input type="text" id="makkahMeal" list="mealSuggestions" placeholder="e.g., Breakfast Included" class="w-full px-3.5 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-charcoal mb-1">Room Type (optional)</label>
+                <input type="text" id="makkahRoomType" placeholder="e.g., Deluxe Haram View" class="w-full px-3.5 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-charcoal mb-1">Occupancy (optional)</label>
+                <input type="text" id="makkahOccupancy" placeholder="e.g., Double / Quad" class="w-full px-3.5 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-medium text-charcoal mb-1">Hotel Address (optional)</label>
+                <input type="text" id="makkahAddress" placeholder="e.g., Abraj Al Bait Complex, Makkah" class="w-full px-3.5 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-medium text-charcoal mb-1">Notes (optional)</label>
+                <textarea id="makkahNotes" rows="2" placeholder="Special requests, courtyard access, etc." class="w-full px-3.5 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <datalist id="mealSuggestions">
+          <option value="Room Only"></option>
+          <option value="Breakfast Included"></option>
+          <option value="Half Board"></option>
+          <option value="Full Board"></option>
+          <option value="Suhoor & Iftar"></option>
+        </datalist>
+
+        <!-- MADINAH HOTEL CARD -->
+        <div class="border-2 border-borderSand rounded-2xl overflow-hidden">
+          <button type="button" class="hotel-accordion-btn w-full px-4 py-3.5 bg-gradient-to-r from-emeraldSoft to-ivoryBg hover:brightness-98 flex items-center justify-between text-left cursor-pointer" data-target="madinahHotelBody">
+            <div class="flex items-center gap-3.5">
+              <div id="formMadinahBadge" class="w-12 h-12 rounded-xl overflow-hidden border-2 border-goldWarm/70 shadow-sm shrink-0 bg-emeraldDark"></div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-display text-lg sm:text-xl font-bold text-emeraldDeep">Madinah Hotel</span>
+                  <span id="madinahNightsBadge" class="hidden text-xs px-2.5 py-0.5 rounded-full bg-emeraldDeep text-goldBright font-semibold"></span>
+                </div>
+                <span class="text-xs text-charcoal/70">Blessed City of Al-Madinah Al-Munawwarah</span>
+              </div>
+            </div>
+            <svg class="w-5 h-5 text-emeraldDeep transition-transform rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+
+          <div id="madinahHotelBody" class="p-4 sm:p-5 bg-white space-y-4 border-t border-borderSand">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-charcoal mb-1">Hotel Name</label>
+                <input type="text" id="madinahName" placeholder="e.g., Pullman Zamzam Madina" class="w-full px-3.5 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-charcoal mb-1">Check-in Date</label>
+                <input type="date" id="madinahCheckIn" class="w-full px-3.5 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-charcoal mb-1">Check-out Date</label>
+                <input type="date" id="madinahCheckOut" class="w-full px-3.5 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm" />
+                <p id="errMadinahDates" class="hidden text-xs text-red-600 mt-1">Check-out date must be after check-in date.</p>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-charcoal mb-1">Number of Rooms</label>
+                <input type="number" id="madinahRooms" min="1" step="1" placeholder="e.g., 1" class="w-full px-3.5 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-charcoal mb-1">Meal Plan</label>
+                <input type="text" id="madinahMeal" list="mealSuggestions" placeholder="e.g., Breakfast Included" class="w-full px-3.5 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-charcoal mb-1">Room Type (optional)</label>
+                <input type="text" id="madinahRoomType" placeholder="e.g., Executive Suite" class="w-full px-3.5 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-charcoal mb-1">Occupancy (optional)</label>
+                <input type="text" id="madinahOccupancy" placeholder="e.g., Double / Triple" class="w-full px-3.5 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-medium text-charcoal mb-1">Hotel Address (optional)</label>
+                <input type="text" id="madinahAddress" placeholder="e.g., Bab Al Salam, Central Area, Madinah" class="w-full px-3.5 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-medium text-charcoal mb-1">Notes (optional)</label>
+                <textarea id="madinahNotes" rows="2" placeholder="Special requests, distance to Masjid-e-Nabawi, etc." class="w-full px-3.5 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: TRANSPORTATION (Conditional) -->
+      <section id="sectionTransport" class="hidden bg-white border border-borderSand rounded-2xl shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-borderSand pb-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-goldWarm">Ground Transfers</span>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-emeraldDeep">Full-Loop Transportation</h2>
+          </div>
+          <button type="button" id="btnAddTransport" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emeraldDeep hover:bg-emeraldDark text-goldBright text-xs font-bold transition cursor-pointer self-start sm:self-auto shadow-xs">
+            <span>+ Add Transport Leg</span>
+          </button>
+        </div>
+
+        <div id="transportContainer" class="space-y-3"></div>
+      </section>
+
+      <!-- SECTION 8: PRICE SUMMARY -->
+      <section class="bg-white border border-borderSand rounded-2xl shadow-sm p-5 sm:p-6">
+        <div class="border-b border-borderSand pb-3 mb-5">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-goldWarm">Step 03</span>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-emeraldDeep">Price Summary (USD)</h2>
+          <p class="text-xs text-charcoal/70 mt-0.5">Enter separate per-person USD rates for Adults, Youth, and Children. Totals update automatically.</p>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-emeraldDark text-white text-xs uppercase tracking-wider">
+                <th class="py-3 px-3.5 rounded-tl-xl">Category</th>
+                <th class="py-3 px-3.5 text-center">Passengers</th>
+                <th class="py-3 px-3.5">Rate per Person (USD)</th>
+                <th class="py-3 px-3.5 text-right rounded-tr-xl">Subtotal</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-borderSand">
+              <tr>
+                <td class="py-3 px-3.5 font-bold text-emeraldDeep">Adults</td>
+                <td class="py-3 px-3.5 text-center font-bold" id="priceAdultCount">2</td>
+                <td class="py-3 px-3.5">
+                  <div class="relative max-w-[165px]">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-charcoal/60 font-semibold">$</span>
+                    <input type="number" id="rateAdult" min="0" step="0.01" placeholder="0.00" class="w-full pl-7 pr-3 py-2 rounded-lg border border-borderSand bg-ivoryBg/40 focus:bg-white focus:border-emeraldDeep outline-none text-sm font-medium" />
+                  </div>
+                </td>
+                <td class="py-3 px-3.5 text-right font-bold text-charcoal" id="subtotalAdult">$0.00</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3.5 font-bold text-emeraldDeep">Youth</td>
+                <td class="py-3 px-3.5 text-center font-bold" id="priceYouthCount">0</td>
+                <td class="py-3 px-3.5">
+                  <div class="relative max-w-[165px]">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-charcoal/60 font-semibold">$</span>
+                    <input type="number" id="rateYouth" min="0" step="0.01" placeholder="0.00" class="w-full pl-7 pr-3 py-2 rounded-lg border border-borderSand bg-ivoryBg/40 focus:bg-white focus:border-emeraldDeep outline-none text-sm font-medium" />
+                  </div>
+                </td>
+                <td class="py-3 px-3.5 text-right font-bold text-charcoal" id="subtotalYouth">$0.00</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3.5 font-bold text-emeraldDeep">Children</td>
+                <td class="py-3 px-3.5 text-center font-bold" id="priceChildCount">0</td>
+                <td class="py-3 px-3.5">
+                  <div class="relative max-w-[165px]">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-charcoal/60 font-semibold">$</span>
+                    <input type="number" id="rateChild" min="0" step="0.01" placeholder="0.00" class="w-full pl-7 pr-3 py-2 rounded-lg border border-borderSand bg-ivoryBg/40 focus:bg-white focus:border-emeraldDeep outline-none text-sm font-medium" />
+                  </div>
+                </td>
+                <td class="py-3 px-3.5 text-right font-bold text-charcoal" id="subtotalChild">$0.00</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr class="bg-emeraldSoft border-t-2 border-goldWarm">
+                <td class="py-4 px-3.5 font-bold text-emeraldDark rounded-bl-xl">Total Package Price</td>
+                <td class="py-4 px-3.5 text-center font-bold text-emeraldDark" id="priceTotalPassengers">2</td>
+                <td class="py-4 px-3.5 text-xs text-charcoal/70">Formatted in USD</td>
+                <td class="py-4 px-3.5 text-right text-xl font-extrabold text-emeraldDark rounded-br-xl" id="priceGrandTotal">$0.00</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 9: MANDATORY TERMS AND CONDITIONS NOTICE -->
+      <section class="bg-emeraldSoft/60 border border-emeraldDeep/20 rounded-2xl p-5 flex items-start gap-3.5">
+        <div class="w-9 h-9 rounded-xl bg-emeraldDeep text-goldBright flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div>
+          <h3 class="font-display text-base font-bold text-emeraldDeep">05 Terms and Conditions — Automatically Included</h3>
+          <p class="text-xs text-charcoal/80 mt-1 leading-relaxed">
+            All 19 official Tawaf Global Terms and Conditions clauses are built-in verbatim and will automatically appear in every Preview and downloaded PDF. No upload or selection required.
+          </p>
+        </div>
+      </section>
+
+      <!-- BOTTOM ACTION BAR -->
+      <div class="flex flex-col sm:flex-row items-center justify-end gap-3 pt-2">
+        <button type="button" id="btnPreviewBottom" class="w-full sm:w-auto px-6 py-3.5 rounded-xl border-2 border-emeraldDeep text-emeraldDeep hover:bg-emeraldSoft font-bold text-sm transition cursor-pointer">
+          Preview Package
+        </button>
+        <button type="button" id="btnDownloadPdfBottom" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-emeraldDark to-emeraldDeep hover:brightness-110 text-goldBright font-bold text-sm shadow-lg border border-goldWarm/50 transition cursor-pointer">
+          Download Print-Ready PDF
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-emeraldDark text-white/80 text-center py-4 text-xs mt-8 border-t border-goldWarm/40">
+    <p><strong class="text-goldBright font-display tracking-wider">TAWAF GLOBAL</strong> — PROMOTIONAL UMRAH PACKAGE • 100% Local Browser Tool</p>
+  </footer>
+
+  <!-- ==================== PREVIEW MODAL ==================== -->
+  <div id="previewModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex flex-col">
+    <div class="no-print bg-emeraldDark text-white px-4 sm:px-6 py-3 flex items-center justify-between border-b border-goldWarm shadow">
+      <div class="flex items-center gap-2">
+        <span class="font-display text-lg font-bold text-goldBright">PROMOTIONAL UMRAH PACKAGE</span>
+        <span class="hidden sm:inline text-xs text-white/70">• Live Preview</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" id="btnPrintBrowser" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-medium cursor-pointer transition">
+          Print
+        </button>
+        <button type="button" id="btnModalDownloadPdf" class="px-4 py-1.5 rounded-lg bg-goldWarm hover:bg-goldBright text-emeraldDark text-xs font-bold cursor-pointer transition">
+          Download PDF
+        </button>
+        <button type="button" id="btnClosePreview" class="p-1.5 rounded-lg hover:bg-white/15 text-white cursor-pointer" aria-label="Close Preview">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-4 sm:p-8 flex justify-center">
+      <div id="previewPrintArea" class="relative bg-white w-full max-w-[820px] min-h-[1000px] shadow-2xl rounded-sm p-6 sm:p-10 text-charcoal overflow-hidden">
+        <div id="previewWatermark" class="pointer-events-none fixed sm:absolute inset-0 flex items-center justify-center opacity-[0.06] z-0"></div>
+        <div id="previewContent" class="relative z-10 space-y-6"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE IMAGE CROPPER MODAL ==================== -->
+  <div id="cropModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white border border-borderSand rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="bg-emeraldDark text-white px-5 py-3.5 flex items-center justify-between border-b border-goldWarm">
+        <div>
+          <h3 class="font-display text-base font-bold text-goldBright">Crop Flight Screenshot</h3>
+          <p class="text-[11px] text-white/75">Drag a rectangle over the area you want to keep, then click Apply Crop.</p>
+        </div>
+        <button type="button" id="btnCloseCrop" class="text-white/80 hover:text-white cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="flex-1 overflow-auto bg-neutral-900 p-4 flex items-center justify-center">
+        <canvas id="cropCanvas" class="max-w-full max-h-[60vh] cursor-crosshair shadow-lg select-none touch-none"></canvas>
+      </div>
+      <div class="px-5 py-3.5 bg-ivoryBg border-t border-borderSand flex items-center justify-between gap-3">
+        <span id="cropDimsLabel" class="text-xs text-charcoal/70">Drag on image to select crop area</span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btnCancelCrop" class="px-4 py-2 rounded-xl border border-borderSand bg-white text-xs font-semibold hover:bg-ivoryBg cursor-pointer">Cancel</button>
+          <button type="button" id="btnApplyCrop" class="px-5 py-2 rounded-xl bg-emeraldDeep hover:bg-emeraldDark text-goldBright text-xs font-bold cursor-pointer">Apply Crop</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BRAND ASSETS MODAL (Optional Override) ==================== -->
+  <div id="assetsModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white border border-borderSand rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between border-b border-borderSand pb-3">
+        <div>
+          <h3 class="font-display text-xl font-bold text-emeraldDeep">Brand Assets</h3>
+          <p class="text-xs text-charcoal/70">Built-in high-DPI Tawaf Global banner &amp; logo are active. Optionally replace them with your own local image files.</p>
+        </div>
+        <button type="button" id="btnCloseAssetsModal" class="text-charcoal/60 hover:text-charcoal cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="border border-borderSand rounded-xl p-4 bg-ivoryBg/50 space-y-3">
+          <span class="text-sm font-bold text-emeraldDeep block">Company Banner</span>
+          <div id="modalBannerThumb" class="h-24 rounded-lg overflow-hidden border border-borderSand bg-emeraldDark flex items-center justify-center"></div>
+          <div class="flex gap-2">
+            <label class="flex-1 text-center px-3 py-2 rounded-lg bg-emeraldDeep text-white text-xs font-semibold cursor-pointer">
+              Replace Banner
+              <input type="file" id="inputBannerFile" accept="image/png,image/jpeg,image/webp" class="hidden" />
+            </label>
+            <button type="button" id="btnResetBanner" class="px-3 py-2 rounded-lg border border-borderSand bg-white text-xs font-medium cursor-pointer">Reset</button>
+          </div>
+        </div>
+        <div class="border border-borderSand rounded-xl p-4 bg-ivoryBg/50 space-y-3">
+          <span class="text-sm font-bold text-emeraldDeep block">Company Logo</span>
+          <div id="modalLogoThumb" class="h-24 rounded-lg overflow-hidden border border-borderSand bg-emeraldDark flex items-center justify-center p-2"></div>
+          <div class="flex gap-2">
+            <label class="flex-1 text-center px-3 py-2 rounded-lg bg-emeraldDeep text-white text-xs font-semibold cursor-pointer">
+              Replace Logo
+              <input type="file" id="inputLogoFile" accept="image/png,image/jpeg,image/webp" class="hidden" />
+            </label>
+            <button type="button" id="btnResetLogo" class="px-3 py-2 rounded-lg border border-borderSand bg-white text-xs font-medium cursor-pointer">Reset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== HOSTING & LOCAL SETUP MODAL ==================== -->
+  <div id="hostingModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white border border-borderSand rounded-2xl max-w-xl w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-borderSand pb-3">
+        <h3 class="font-display text-xl font-bold text-emeraldDeep">Hosting &amp; Local Setup</h3>
+        <button type="button" id="btnCloseHostingModal" class="text-charcoal/60 hover:text-charcoal cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="text-xs sm:text-sm text-charcoal/85 space-y-3 leading-relaxed">
+        <div>
+          <strong class="text-emeraldDeep block">1. Run Locally (Zero Cost)</strong>
+          Save this file as <code class="bg-ivoryBg px-1.5 py-0.5 rounded">index.html</code> and double-click it to open in Chrome, Edge, Safari, or Firefox. Internet is only needed to load fonts, Tailwind CSS, and jsPDF from free CDNs.
+        </div>
+        <div>
+          <strong class="text-emeraldDeep block">2. Host Free Online</strong>
+          Upload <code class="bg-ivoryBg px-1.5 py-0.5 rounded">index.html</code> to <strong>Netlify Drop</strong> (drag-and-drop), <strong>GitHub Pages</strong>, or <strong>Vercel</strong> for a free HTTPS link.
+        </div>
+        <div>
+          <strong class="text-emeraldDeep block">3. Free-Tier Limits</strong>
+          Since this app has no backend or database, it uses minimal static bandwidth. Free tiers (e.g., Netlify/GitHub Pages ~100 GB/month bandwidth, Vercel ~100 GB/month &amp; standard build limits) easily handle thousands of monthly package PDFs at $0/month.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CONFIRMATION MODAL (Clear Form) ==================== -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white border border-borderSand rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <h3 class="font-display text-xl font-bold text-emeraldDeep">Start Fresh / Clear Form?</h3>
+      <p class="text-sm text-charcoal/80">This will clear all customer details, pasted flight screenshots, hotel stays, transport legs, and prices for the current session.</p>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" id="btnCancelClear" class="px-4 py-2 rounded-xl border border-borderSand text-sm font-medium hover:bg-ivoryBg cursor-pointer">Cancel</button>
+        <button type="button" id="btnConfirmClear" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold cursor-pointer">Clear Form</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-emeraldDark text-white border border-goldWarm px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm flex items-center gap-2.5">
+    <span id="toastIcon" class="text-goldBright font-bold">✓</span>
+    <span id="toastMessage">Done</span>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. EXACT MANDATORY CONTENT & CONSTANTS
+      // =========================================================================
+      const WHY_CHOOSE_US = [
+        { title: 'Travel with Confidence:', text: 'Choose a trusted travel partner committed to thoughtful planning and exceptional service throughout your journey.' },
+        { title: 'Integrity You Can Rely On:', text: 'We conduct our business with honesty, transparency, and respect.' },
+        { title: 'Service Built Around You:', text: 'Your trust matters to us. We listen to your needs and work hard to make every step of your experience smooth and reassuring.' },
+        { title: 'Support Around the Clock:', text: 'Our team is available online 24/7 to answer your questions with prompt, clear, and helpful guidance.' },
+        { title: 'Care in Every Detail:', text: 'We uphold high standards of service and treat your Umrah journey with the care and respect it deserves. We also work to offer meaningful value, helping you make the most of your pilgrimage.' }
+      ];
+
+      // EXACT VERBATIM TERMS & CONDITIONS (MANDATORY ON EVERY PACKAGE)
+      const MANDATORY_TERMS = [
+        'By making a booking, either for yourself or on behalf of another passenger, you confirm that you have read, understood, and agree to the terms and conditions of Tawaf Global.',
+        'Please carefully check all flight and accommodation details before confirming your booking. This includes passenger names as shown on passports or other travel documents, travel dates, flight times and connections, departure and arrival points, stopovers, baggage allowances, and any other relevant information. Once tickets have been issued, changes may not be possible unless specifically permitted by the airline or applicable booking conditions.',
+        'You are responsible for ensuring that you meet all passport, visa, transit visa, and immigration requirements for your journey. Requirements can change, so please check the latest information with the relevant embassy or consulate well before departure. Tawaf Global is not responsible for problems arising from failure to meet these requirements. For general travel advice, visit USA Government Foreign Travel Advice.',
+        'Please reconfirm your flight with your travel agent or airline at least 72 hours before departure. Tawaf Global is not responsible for additional costs resulting from a failure to reconfirm.',
+        'Please tell us about any special requests when booking, including dietary requirements, seat preferences, or wheelchair assistance. We will pass requests to the relevant provider and make reasonable efforts to accommodate them. Requests are subject to availability and cannot be guaranteed. Tawaf Global is not responsible for claims arising from a provider’s inability to fulfil a request.',
+        'Travelers who need accessible facilities should confirm availability directly with Customer Service or the accommodation provider before booking. Accessibility requests are subject to availability.',
+        'Deposits for Umrah packages are non-refundable and non-transferable unless we explicitly state otherwise. This applies to deposits paid toward flights, accommodation, and related services. If you cancel, fail to arrive or check in as scheduled, or do not make permitted changes within the applicable timeframe, your deposit will be forfeited. Bookings are non-transferable, and name changes are not permitted.',
+        'When flights or accommodation are secured with a partial advance payment, fares and taxes may change without notice. A flight price is not confirmed until the ticket has been issued. Airlines and consolidators may adjust prices at their discretion, and any increase in fares or taxes must be paid by the passenger. We recommend making payment promptly so tickets can be issued as soon as possible. Deposits are not refundable if you cancel.',
+        'Quoted accommodation prices cover room reservations for the stated dates and number of occupants. The quoted total includes applicable taxes and service fees, but additional mandatory fees, surcharges, or local taxes may apply. The accommodation provider may collect these charges directly. Standard reservations generally cover single or double occupancy. Additional guests or beds may incur extra charges, and providers may set occupancy limits, including limits on children. You are responsible for charges for services and amenities not included in your reservation. Special events may also require additional purchases.',
+        'Transportation services are provided under agreements with the relevant transport operators. Routes cannot be guaranteed. Please follow the agreed pickup times and arrive promptly at the departure point. If you cannot locate your driver or representative, contact us using the 24/7 numbers provided. If you do not make contact, the service may be treated as unused and no refund may be due. Additional charges may apply if unforeseen circumstances require an alternative route.',
+        'Entry requirements related to COVID-19 may vary and can change at short notice. You are responsible for meeting all applicable entry and exit requirements, which may include negative test results, temperature checks, or other documents. If a flight is disrupted due to COVID-19, the airline’s policies will apply to date changes or credit vouchers. Where refunds are permitted, administrative fees and processing delays may apply. Travelers who choose not to board an operating flight may not be eligible for a refund.',
+        'Tawaf Global is not responsible for losses caused by circumstances beyond its control, including severe weather, conflict, natural disasters, pandemics, civil unrest, or strikes. We strongly recommend that you obtain suitable travel and health insurance to help protect you against these risks.',
+        'Tawaf Global processes all visa applications with utmost professionalism and accuracy; however, visa approval or rejection rests solely with the Saudi Embassy / Authorities. In the event of a rejection or delay, Tawaf Global is not responsible, and visa/service fees remain non-refundable.',
+        'Star Ratings & Haram Distance: Hotel star ratings mentioned in packages are provided for general guidance based on supplier representations, online booking platforms, and prevailing market standards. Please note that a hotel’s advertised or commercial star rating may occasionally differ from its official classification by the Saudi Ministry of Tawaf Global shall not be held responsible or liable for any discrepancy between advertised star ratings and official Ministry classifications.',
+        'Check-In & Check-Out Timings: Standard international hotel check-in time is 4:00 PM (16:00) and check-out time is 12:00 PM (noon) Saudi local time. Early check-in or late check-out is strictly subject to room availability upon arrival and may incur additional charges set by the hotel.',
+        'Room Allocation & Views: Room categories (e.g., Double, Triple, Quad) and views (Haram View, Kaaba View, City View) are confirmed strictly as mentioned on your final hotel voucher. Specific floor numbers, adjacent rooms, or bed types are subject to availability at the time of check-in and cannot be guaranteed in advance.',
+        'Peak Season & Overbooking Policy: During high-demand periods (such as Ramadan, Hajj, and school holidays), hotels operate at full capacity. In the rare event of an operational overbooking by the hotel, Tawaf Global will arrange alternative accommodation of a similar or higher standard at the extra cost to the guest.',
+        'Cancellations & No-Shows: Once hotel vouchers are issued, bookings are generally non-refundable and non-changeable (especially during Ramadan and peak seasons). In case of a "No-Show" or delayed arrival without prior notice, the hotel reserves the right to cancel the entire reservation without a refund.',
+        'Incidentals & City Taxes: Personal expenses—including room service, laundry, minibar, telephone calls, and any extra beds—must be settled directly by the guest with the hotel prior to check-out.'
+      ];
+
+      const BUILT_IN_AIRLINES = {
+        'saudia': { code: 'SV', color: '#0A422E' },
+        'emirates': { code: 'EK', color: '#B71C1C' },
+        'qatar airways': { code: 'QR', color: '#5C0632' },
+        'etihad': { code: 'EY', color: '#8A6D3B' },
+        'etihad airways': { code: 'EY', color: '#8A6D3B' },
+        'turkish airlines': { code: 'TK', color: '#C8102E' },
+        'pia': { code: 'PK', color: '#1B5E20' },
+        'flynas': { code: 'XY', color: '#00838F' },
+        'airblue': { code: 'PA', color: '#0277BD' },
+        'british airways': { code: 'BA', color: '#075AAA' },
+        'lufthansa': { code: 'LH', color: '#05164D' }
+      };
+
+      const TRANSPORT_ROUTES = [
+        'Jeddah to Makkah',
+        'Makkah to Madinah',
+        'Madinah to Madinah Airport',
+        'Ziarats in Makkah',
+        'Ziarats in Madinah'
+      ];
+
+      const TRANSPORT_VEHICLES = [
+        'Sedan Car',
+        'H-1 Van',
+        'Hiace',
+        'GMC Luxury',
+        'Coaster',
+        'Bus'
+      ];
+
+      // Session state
+      const assets = {
+        bannerDataUrl: null,
+        bannerWidth: 1400,
+        bannerHeight: 460,
+        logoDataUrl: null,
+        logoWatermarkDataUrl: null,
+        kaabaDataUrl: null,
+        madinahDataUrl: null
+      };
+
+      let flightImages = []; // { id, dataUrl, width, height }
+      let customAirlineLogo = null;
+      let transportLegs = [];
+      let idSeq = 1;
+
+      // Cropper state
+      let cropTargetId = null;
+      let cropSourceImg = null;
+      let cropRect = null;
+      let isDraggingCrop = false;
+      let cropStart = { x: 0, y: 0 };
+
+      // =========================================================================
+      // 2. HIGH-DPI CANVAS VISUAL ASSET GENERATORS
+      // =========================================================================
+
+      // Helper: Draw isometric Tawaf Global Kaaba Emblem at (cx, cy) with scale s
+      function drawTawafEmblem(ctx, cx, cy, r) {
+        ctx.save();
+
+        // Outer soft glow circle
+        const glow = ctx.createRadialGradient(cx, cy, r * 0.2, cx, cy, r);
+        glow.addColorStop(0, 'rgba(30, 88, 62, 0.45)');
+        glow.addColorStop(1, 'rgba(10, 45, 31, 0.08)');
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fillStyle = glow;
+        ctx.fill();
+
+        // Outer dashed gold orbit
+        ctx.beginPath();
+        ctx.setLineDash([r * 0.06, r * 0.06]);
+        ctx.arc(cx, cy, r * 0.86, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(201, 154, 59, 0.55)';
+        ctx.lineWidth = r * 0.015;
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Gold orb at 12 o'clock
+        const orbGrad = ctx.createRadialGradient(cx - r * 0.02, cy - r * 0.88, 1, cx, cy - r * 0.86, r * 0.065);
+        orbGrad.addColorStop(0, '#FFF1C1');
+        orbGrad.addColorStop(0.6, '#E5C169');
+        orbGrad.addColorStop(1, '#9E7422');
+        ctx.beginPath();
+        ctx.arc(cx, cy - r * 0.86, r * 0.055, 0, Math.PI * 2);
+        ctx.fillStyle = orbGrad;
+        ctx.fill();
+
+        // Inner crescent-like metallic gold arc
+        ctx.beginPath();
+        ctx.arc(cx, cy, r * 0.66, -Math.PI * 0.72, Math.PI * 0.18);
+        const arcGrad = ctx.createLinearGradient(cx - r * 0.6, cy - r * 0.6, cx + r * 0.6, cy + r * 0.2);
+        arcGrad.addColorStop(0, '#F5DC93');
+        arcGrad.addColorStop(0.5, '#C99A3B');
+        arcGrad.addColorStop(1, '#9E7422');
+        ctx.strokeStyle = arcGrad;
+        ctx.lineWidth = r * 0.028;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+
+        // Subtle full thin inner ring
+        ctx.beginPath();
+        ctx.arc(cx, cy, r * 0.42, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(201, 154, 59, 0.35)';
+        ctx.lineWidth = r * 0.012;
+        ctx.stroke();
+
+        // Isometric 3D Kaaba in center
+        const kx = cx;
+        const ky = cy - r * 0.06;
+        const kw = r * 0.27;
+        const kh = r * 0.15;
+        const kd = r * 0.30;
+
+        // Top face (warm cream gold)
+        ctx.beginPath();
+        ctx.moveTo(kx, ky - kh);
+        ctx.lineTo(kx + kw, ky);
+        ctx.lineTo(kx, ky + kh);
+        ctx.lineTo(kx - kw, ky);
+        ctx.closePath();
+        ctx.fillStyle = '#F3DFB0';
+        ctx.fill();
+
+        // Left face (deep emerald)
+        ctx.beginPath();
+        ctx.moveTo(kx - kw, ky);
+        ctx.lineTo(kx, ky + kh);
+        ctx.lineTo(kx, ky + kh + kd);
+        ctx.lineTo(kx - kw, ky + kd);
+        ctx.closePath();
+        ctx.fillStyle = '#0D4A35';
+        ctx.fill();
+        ctx.strokeStyle = '#051F15';
+        ctx.lineWidth = r * 0.015;
+        ctx.stroke();
+
+        // Right face (darker emerald)
+        ctx.beginPath();
+        ctx.moveTo(kx + kw, ky);
+        ctx.lineTo(kx, ky + kh);
+        ctx.lineTo(kx, ky + kh + kd);
+        ctx.lineTo(kx + kw, ky + kd);
+        ctx.closePath();
+        ctx.fillStyle = '#072E20';
+        ctx.fill();
+        ctx.stroke();
+
+        // Metallic gold Kiswah band across both faces
+        const b1 = kd * 0.26;
+        const b2 = kd * 0.37;
+        ctx.beginPath();
+        ctx.moveTo(kx - kw, ky + b1);
+        ctx.lineTo(kx, ky + kh + b1);
+        ctx.lineTo(kx + kw, ky + b1);
+        ctx.lineTo(kx + kw, ky + b2);
+        ctx.lineTo(kx, ky + kh + b2);
+        ctx.lineTo(kx - kw, ky + b2);
+        ctx.closePath();
+        ctx.fillStyle = '#DFB658';
+        ctx.fill();
+
+        // Text below Kaaba: TAWAF GLOBAL + USA BASED
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `700 ${Math.round(r * 0.19)}px "Cinzel", Georgia, serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText('TAWAF GLOBAL', cx, cy + r * 0.60);
+
+        ctx.fillStyle = '#D9B15A';
+        ctx.font = `600 ${Math.round(r * 0.085)}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText('USA  BASED', cx, cy + r * 0.72);
+
+        ctx.restore();
+      }
+
+      // 1. Faithful Tawaf Global Banner (matches user's attached banner)
+      function createBuiltInBanner() {
+        const w = 1400, h = 460;
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+
+        // Deep emerald gradient background
+        const bg = ctx.createLinearGradient(0, 0, w, h);
+        bg.addColorStop(0, '#041C13');
+        bg.addColorStop(0.55, '#082E20');
+        bg.addColorStop(1, '#0C3D2B');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        // Subtle Islamic geometric circle/lattice background pattern
+        ctx.strokeStyle = 'rgba(229, 193, 105, 0.045)';
+        ctx.lineWidth = 1.5;
+        for (let x = 30; x < w; x += 68) {
+          for (let y = 30; y < h; y += 68) {
+            ctx.beginPath();
+            ctx.arc(x, y, 24, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        }
+
+        // Thin gold inner border
+        ctx.strokeStyle = 'rgba(201, 154, 59, 0.45)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(16, 16, w - 32, h - 32, 18);
+        ctx.stroke();
+
+        // Top-left pill badge: MINISTRY OF HAJJ & UMRAH LICENSED • USA
+        ctx.fillStyle = 'rgba(201, 154, 59, 0.08)';
+        ctx.strokeStyle = 'rgba(201, 154, 59, 0.55)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(78, 72, 415, 38, 19);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#E5C169';
+        ctx.beginPath();
+        ctx.arc(100, 91, 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.font = '600 15px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#E5C169';
+        ctx.fillText('MINISTRY OF HAJJ & UMRAH LICENSED  •  USA', 116, 97);
+
+        // Headline
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 58px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('Elevating Sacred Journeys with', 78, 180);
+
+        ctx.fillStyle = '#E5C169';
+        ctx.font = 'italic 600 56px "Playfair Display", Georgia, serif';
+        ctx.fillText('Unrivaled Peace of Mind', 78, 246);
+
+        // Subtitle
+        ctx.fillStyle = '#DDE7E2';
+        ctx.font = '400 21px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('Handcrafted 5-Star Umrah Packages  •  0m to Haram Courtyards  •  Direct US Departures', 78, 298);
+
+        // Two bottom translucent pills
+        const drawPill = (px, py, pw, label) => {
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.07)';
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.roundRect(px, py, pw, 44, 10);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#E5C169';
+          ctx.font = '500 16px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(label, px + 20, py + 28);
+        };
+        drawPill(78, 332, 330, '✦  Direct Hubs: JFK • ORD • DFW • IAH • LAX');
+        drawPill(426, 332, 270, '✦  Guaranteed Courtyard Access');
+
+        // Right-side Tawaf Global circular emblem
+        drawTawafEmblem(ctx, 1135, 230, 178);
+
+        return canvas.toDataURL('image/png');
+      }
+
+      // 2. Faithful Tawaf Global Logo (matches user's attached square/circular logo)
+      function createBuiltInLogo() {
+        const size = 600;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        const bg = ctx.createRadialGradient(size / 2, size / 2, 40, size / 2, size / 2, size * 0.7);
+        bg.addColorStop(0, '#0C3D2B');
+        bg.addColorStop(1, '#041C13');
+        ctx.fillStyle = bg;
+        ctx.beginPath();
+        ctx.roundRect(0, 0, size, size, 48);
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(201, 154, 59, 0.55)';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.roundRect(20, 20, size - 40, size - 40, 34);
+        ctx.stroke();
+
+        drawTawafEmblem(ctx, size / 2, size / 2, 240);
+
+        return canvas.toDataURL('image/png');
+      }
+
+      // 3. Subtle (~6%) Watermark PNG from any logo
+      function createWatermarkFromLogo(logoDataUrl) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            const size = 500;
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, size, size);
+            ctx.globalAlpha = 0.065;
+            const s = Math.min(size / img.width, size / img.height);
+            const dw = img.width * s, dh = img.height * s;
+            ctx.drawImage(img, (size - dw) / 2, (size - dh) / 2, dw, dh);
+            resolve(canvas.toDataURL('image/png'));
+          };
+          img.onerror = () => resolve(null);
+          img.src = logoDataUrl;
+        });
+      }
+
+      // 4. Detailed Miniature Illustration: Holy Kaaba (Makkah Hotel)
+      function createKaabaIllustration() {
+        const w = 240, h = 240;
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+
+        // Warm golden dusk sky
+        const sky = ctx.createLinearGradient(0, 0, 0, h);
+        sky.addColorStop(0, '#0A3B2A');
+        sky.addColorStop(0.65, '#1D5B42');
+        sky.addColorStop(1, '#D8B36A');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+
+        // Soft glowing aura behind Kaaba
+        const glow = ctx.createRadialGradient(120, 115, 10, 120, 115, 95);
+        glow.addColorStop(0, 'rgba(255, 232, 165, 0.55)');
+        glow.addColorStop(1, 'rgba(255, 232, 165, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, w, h);
+
+        // Marble Mataf courtyard floor
+        ctx.fillStyle = '#F4EFE4';
+        ctx.fillRect(0, 175, w, 65);
+        ctx.fillStyle = '#E5DEC9';
+        ctx.fillRect(0, 175, w, 4);
+
+        // Kaaba main cube (3D perspective)
+        // Left face
+        ctx.beginPath();
+        ctx.moveTo(64, 78);
+        ctx.lineTo(126, 62);
+        ctx.lineTo(126, 184);
+        ctx.lineTo(64, 174);
+        ctx.closePath();
+        ctx.fillStyle = '#181818';
+        ctx.fill();
+
+        // Right face
+        ctx.beginPath();
+        ctx.moveTo(126, 62);
+        ctx.lineTo(180, 78);
+        ctx.lineTo(180, 174);
+        ctx.lineTo(126, 184);
+        ctx.closePath();
+        ctx.fillStyle = '#0D0D0D';
+        ctx.fill();
+
+        // Golden Hizam (calligraphy band)
+        ctx.beginPath();
+        ctx.moveTo(64, 102);
+        ctx.lineTo(126, 88);
+        ctx.lineTo(180, 102);
+        ctx.lineTo(180, 114);
+        ctx.lineTo(126, 100);
+        ctx.lineTo(64, 114);
+        ctx.closePath();
+        ctx.fillStyle = '#E5C169';
+        ctx.fill();
+
+        // Golden Kaaba Door (Bab al-Kaaba)
+        ctx.fillStyle = '#D4AF37';
+        ctx.beginPath();
+        ctx.moveTo(138, 122);
+        ctx.lineTo(156, 126);
+        ctx.lineTo(156, 164);
+        ctx.lineTo(138, 162);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#FFF0B8';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Subtle gold border frame
+        ctx.strokeStyle = '#C99A3B';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(3, 3, w - 6, h - 6);
+
+        return canvas.toDataURL('image/png');
+      }
+
+      // 5. Detailed Miniature Illustration: Masjid-e-Nabawi (Madinah Hotel)
+      function createMadinahIllustration() {
+        const w = 240, h = 240;
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+
+        // Warm sunlit golden-emerald sky
+        const sky = ctx.createLinearGradient(0, 0, 0, h);
+        sky.addColorStop(0, '#0D4A35');
+        sky.addColorStop(0.55, '#2A7A58');
+        sky.addColorStop(1, '#F2D58F');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+
+        // Soft sun glow behind Green Dome
+        const glow = ctx.createRadialGradient(120, 120, 10, 120, 120, 95);
+        glow.addColorStop(0, 'rgba(255, 240, 185, 0.55)');
+        glow.addColorStop(1, 'rgba(255, 240, 185, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, w, h);
+
+        // Left & Right White/Gold Minarets
+        const drawMinaret = (mx) => {
+          ctx.fillStyle = '#FAF8F3';
+          ctx.fillRect(mx - 8, 62, 16, 120);
+          ctx.fillStyle = '#C99A3B';
+          ctx.fillRect(mx - 11, 88, 22, 5);
+          ctx.fillRect(mx - 10, 124, 20, 5);
+          // Minaret spire
+          ctx.beginPath();
+          ctx.moveTo(mx - 7, 62);
+          ctx.lineTo(mx, 34);
+          ctx.lineTo(mx + 7, 62);
+          ctx.closePath();
+          ctx.fillStyle = '#E5C169';
+          ctx.fill();
+        };
+        drawMinaret(46);
+        drawMinaret(194);
+
+        // Iconic Green Dome (Gumbad-e-Khazra)
+        const domeGrad = ctx.createLinearGradient(70, 95, 170, 165);
+        domeGrad.addColorStop(0, '#1B8A5A');
+        domeGrad.addColorStop(0.5, '#0F6B43');
+        domeGrad.addColorStop(1, '#084229');
+        ctx.beginPath();
+        ctx.moveTo(72, 165);
+        ctx.quadraticCurveTo(72, 102, 120, 82);
+        ctx.quadraticCurveTo(168, 102, 168, 165);
+        ctx.closePath();
+        ctx.fillStyle = domeGrad;
+        ctx.fill();
+
+        // Gold finial on top of Green Dome
+        ctx.strokeStyle = '#F5DC93';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(120, 82);
+        ctx.lineTo(120, 62);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(120, 59, 4, 0, Math.PI * 2);
+        ctx.fillStyle = '#F5DC93';
+        ctx.fill();
+
+        // White facade & arches below dome
+        ctx.fillStyle = '#FAF8F3';
+        ctx.fillRect(20, 165, 200, 75);
+        ctx.fillStyle = '#C99A3B';
+        ctx.fillRect(20, 165, 200, 6);
+
+        // Arches
+        ctx.fillStyle = '#0A422E';
+        for (let ax = 48; ax <= 192; ax += 36) {
+          ctx.beginPath();
+          ctx.arc(ax, 198, 10, Math.PI, 0);
+          ctx.lineTo(ax + 10, 224);
+          ctx.lineTo(ax - 10, 224);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Gold border frame
+        ctx.strokeStyle = '#C99A3B';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(3, 3, w - 6, h - 6);
+
+        return canvas.toDataURL('image/png');
+      }
+
+      async function initVisualAssets() {
+        assets.bannerDataUrl = createBuiltInBanner();
+        assets.logoDataUrl = createBuiltInLogo();
+        assets.logoWatermarkDataUrl = await createWatermarkFromLogo(assets.logoDataUrl);
+        assets.kaabaDataUrl = createKaabaIllustration();
+        assets.madinahDataUrl = createMadinahIllustration();
+        renderBrandUI();
+      }
+
+      function renderBrandUI() {
+        document.getElementById('headerLogoContainer').innerHTML =
+          `<img src="${assets.logoDataUrl}" alt="Tawaf Global Logo" class="w-full h-full object-contain" />`;
+        document.getElementById('heroBannerContainer').innerHTML =
+          `<img src="${assets.bannerDataUrl}" alt="Tawaf Global Banner" class="w-full h-auto max-h-56 object-cover" />`;
+        document.getElementById('modalBannerThumb').innerHTML =
+          `<img src="${assets.bannerDataUrl}" class="w-full h-full object-cover" />`;
+        document.getElementById('modalLogoThumb').innerHTML =
+          `<img src="${assets.logoDataUrl}" class="max-h-full max-w-full object-contain" />`;
+        document.getElementById('formKaabaBadge').innerHTML =
+          `<img src="${assets.kaabaDataUrl}" alt="Holy Kaaba" class="w-full h-full object-cover" />`;
+        document.getElementById('formMadinahBadge').innerHTML =
+          `<img src="${assets.madinahDataUrl}" alt="Masjid-e-Nabawi" class="w-full h-full object-cover" />`;
+      }
+
+      // =========================================================================
+      // 3. UTILITIES
+      // =========================================================================
+      function showToast(msg, isError = false) {
+        const el = document.getElementById('toast');
+        document.getElementById('toastMessage').textContent = msg;
+        document.getElementById('toastIcon').textContent = isError ? '!' : '✓';
+        el.classList.remove('hidden');
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.add('hidden'), 3500);
+      }
+
+      function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+      }
+
+      function formatUSD(val) {
+        return '$' + (Number(val) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function formatDateReadable(str) {
+        if (!str) return '';
+        const p = str.split('-');
+        if (p.length !== 3) return str;
+        return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]))
+          .toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+      }
+
+      function formatDateTimeReadable(str) {
+        if (!str) return '';
+        const d = new Date(str);
+        if (isNaN(d.getTime())) return str;
+        return d.toLocaleString('en-US', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+      }
+
+      function calcNights(cIn, cOut) {
+        if (!cIn || !cOut) return null;
+        return Math.round((new Date(cOut + 'T00:00:00') - new Date(cIn + 'T00:00:00')) / 86400000);
+      }
+
+      function readImageBlob(blob) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const img = new Image();
+            img.onload = () => resolve({ dataUrl: e.target.result, width: img.width, height: img.height });
+            img.onerror = reject;
+            img.src = e.target.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(blob);
+        });
+      }
+
+      function matchAirline(name) {
+        if (!name) return null;
+        return BUILT_IN_AIRLINES[name.trim().toLowerCase()] || null;
+      }
+
+      // =========================================================================
+      // 4. FLIGHT SCREENSHOT PASTE & INTERACTIVE CROPPER
+      // =========================================================================
+      async function addFlightImageFromBlob(blob) {
+        try {
+          const img = await readImageBlob(blob);
+          flightImages.push({ id: idSeq++, dataUrl: img.dataUrl, width: img.width, height: img.height });
+          renderFlightImagesGallery();
+          showToast('Flight screenshot added! You can crop it or paste another.');
+        } catch {
+          showToast('Could not read the pasted image.', true);
+        }
+      }
+
+      function renderFlightImagesGallery() {
+        const gallery = document.getElementById('flightImagesGallery');
+        gallery.innerHTML = '';
+        flightImages.forEach((img, idx) => {
+          const card = document.createElement('div');
+          card.className = 'border border-borderSand rounded-xl p-3 bg-ivoryBg/40 flex flex-col sm:flex-row items-center gap-4';
+          card.innerHTML = `
+            <img src="${img.dataUrl}" alt="Flight Screenshot ${idx + 1}" class="max-h-44 max-w-full sm:max-w-[320px] object-contain rounded-lg border border-borderSand bg-white shadow-xs" />
+            <div class="flex-1 flex flex-col sm:items-end justify-between gap-2 w-full">
+              <span class="text-xs font-semibold text-emeraldDeep">Flight Image #${idx + 1} (${img.width} × ${img.height}px)</span>
+              <div class="flex items-center gap-2">
+                <button type="button" data-crop-img="${img.id}" class="px-3.5 py-2 rounded-lg bg-emeraldDeep hover:bg-emeraldDark text-goldBright text-xs font-bold cursor-pointer transition">
+                  Crop Image
+                </button>
+                <button type="button" data-remove-img="${img.id}" class="px-3 py-2 rounded-lg border border-red-200 bg-white hover:bg-red-50 text-red-600 text-xs font-semibold cursor-pointer transition">
+                  Remove
+                </button>
+              </div>
+            </div>
+          `;
+          gallery.appendChild(card);
+        });
+      }
+
+      function openCropModal(imgId) {
+        const target = flightImages.find(x => x.id === imgId);
+        if (!target) return;
+        cropTargetId = imgId;
+        cropRect = null;
+
+        const img = new Image();
+        img.onload = () => {
+          cropSourceImg = img;
+          const canvas = document.getElementById('cropCanvas');
+          canvas.width = img.width;
+          canvas.height = img.height;
+          drawCropCanvas();
+          document.getElementById('cropDimsLabel').textContent = 'Drag on image to select crop area';
+          document.getElementById('cropModal').classList.remove('hidden');
+        };
+        img.src = target.dataUrl;
+      }
+
+      function drawCropCanvas() {
+        const canvas = document.getElementById('cropCanvas');
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(cropSourceImg, 0, 0);
+
+        if (cropRect && cropRect.w > 4 && cropRect.h > 4) {
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(
+            cropSourceImg,
+            cropRect.x, cropRect.y, cropRect.w, cropRect.h,
+            cropRect.x, cropRect.y, cropRect.w, cropRect.h
+          );
+          ctx.strokeStyle = '#E5C169';
+          ctx.lineWidth = Math.max(2, canvas.width / 300);
+          ctx.strokeRect(cropRect.x, cropRect.y, cropRect.w, cropRect.h);
+        }
+      }
+
+      function getCanvasCoords(canvas, clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: Math.max(0, Math.min(canvas.width, (clientX - rect.left) * (canvas.width / rect.width))),
+          y: Math.max(0, Math.min(canvas.height, (clientY - rect.top) * (canvas.height / rect.height)))
+        };
+      }
+
+      function applyCrop() {
+        if (!cropRect || cropRect.w < 10 || cropRect.h < 10) {
+          showToast('Drag a rectangle over the image to crop first.', true);
+          return;
+        }
+        const out = document.createElement('canvas');
+        out.width = Math.round(cropRect.w);
+        out.height = Math.round(cropRect.h);
+        out.getContext('2d').drawImage(
+          cropSourceImg,
+          cropRect.x, cropRect.y, cropRect.w, cropRect.h,
+          0, 0, out.width, out.height
+        );
+        const target = flightImages.find(x => x.id === cropTargetId);
+        if (target) {
+          target.dataUrl = out.toDataURL('image/png');
+          target.width = out.width;
+          target.height = out.height;
+          renderFlightImagesGallery();
+        }
+        document.getElementById('cropModal').classList.add('hidden');
+        showToast('Crop applied!');
+      }
+
+      // =========================================================================
+      // 5. TRANSPORTATION LEGS
+      // =========================================================================
+      function addTransportLeg() {
+        transportLegs.push({
+          id: idSeq++,
+          route: TRANSPORT_ROUTES[0],
+          vehicle: TRANSPORT_VEHICLES[0],
+          date: '',
+          pickupTime: '',
+          notes: ''
+        });
+        renderTransportLegs();
+      }
+
+      function renderTransportLegs() {
+        const container = document.getElementById('transportContainer');
+        container.innerHTML = '';
+        if (transportLegs.length === 0) {
+          container.innerHTML = `<p class="text-xs text-charcoal/60 italic py-2">No transport legs added yet. Click “+ Add Transport Leg” above.</p>`;
+          return;
+        }
+        transportLegs.forEach((leg, idx) => {
+          const div = document.createElement('div');
+          div.className = 'border border-borderSand rounded-xl p-4 bg-ivoryBg/40 space-y-3';
+          div.innerHTML = `
+            <div class="flex items-center justify-between border-b border-borderSand pb-2">
+              <span class="text-sm font-bold text-emeraldDeep">Transport Leg #${idx + 1}</span>
+              <button type="button" data-remove-transport="${leg.id}" class="text-xs text-red-600 hover:underline cursor-pointer">Remove</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-charcoal mb-1">Route</label>
+                <select data-transport-id="${leg.id}" data-field="route" class="w-full px-3 py-2 rounded-lg border border-borderSand bg-white outline-none text-sm">
+                  ${TRANSPORT_ROUTES.map(r => `<option value="${r}" ${leg.route === r ? 'selected' : ''}>${r}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-charcoal mb-1">Vehicle</label>
+                <select data-transport-id="${leg.id}" data-field="vehicle" class="w-full px-3 py-2 rounded-lg border border-borderSand bg-white outline-none text-sm">
+                  ${TRANSPORT_VEHICLES.map(v => `<option value="${v}" ${leg.vehicle === v ? 'selected' : ''}>${v}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-charcoal mb-1">Date (optional)</label>
+                <input type="date" data-transport-id="${leg.id}" data-field="date" value="${escapeHtml(leg.date)}" class="w-full px-3 py-2 rounded-lg border border-borderSand bg-white outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-charcoal mb-1">Pickup Time (optional)</label>
+                <input type="time" data-transport-id="${leg.id}" data-field="pickupTime" value="${escapeHtml(leg.pickupTime)}" class="w-full px-3 py-2 rounded-lg border border-borderSand bg-white outline-none text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-charcoal mb-1">Notes (optional)</label>
+              <input type="text" data-transport-id="${leg.id}" data-field="notes" value="${escapeHtml(leg.notes)}" placeholder="e.g., Driver meets at arrivals hall" class="w-full px-3 py-2 rounded-lg border border-borderSand bg-white outline-none text-sm" />
+            </div>
+          `;
+          container.appendChild(div);
+        });
+      }
+
+      // =========================================================================
+      // 6. CALCULATIONS, VALIDATION & DATA COLLECTION
+      // =========================================================================
+      function recalculateAll() {
+        const adults = Math.max(0, parseInt(document.getElementById('countAdults').value, 10) || 0);
+        const youth = Math.max(0, parseInt(document.getElementById('countYouth').value, 10) || 0);
+        const children = Math.max(0, parseInt(document.getElementById('countChildren').value, 10) || 0);
+        const total = adults + youth + children;
+
+        document.getElementById('displayTotalPassengers').textContent = total;
+        document.getElementById('priceAdultCount').textContent = adults;
+        document.getElementById('priceYouthCount').textContent = youth;
+        document.getElementById('priceChildCount').textContent = children;
+        document.getElementById('priceTotalPassengers').textContent = total;
+
+        const rA = Math.max(0, parseFloat(document.getElementById('rateAdult').value) || 0);
+        const rY = Math.max(0, parseFloat(document.getElementById('rateYouth').value) || 0);
+        const rC = Math.max(0, parseFloat(document.getElementById('rateChild').value) || 0);
+
+        const sA = adults * rA, sY = youth * rY, sC = children * rC;
+        document.getElementById('subtotalAdult').textContent = formatUSD(sA);
+        document.getElementById('subtotalYouth').textContent = formatUSD(sY);
+        document.getElementById('subtotalChild').textContent = formatUSD(sC);
+        document.getElementById('priceGrandTotal').textContent = formatUSD(sA + sY + sC);
+      }
+
+      function validateHotelDates(city) {
+        const inEl = document.getElementById(city + 'CheckIn');
+        const outEl = document.getElementById(city + 'CheckOut');
+        const errEl = document.getElementById('err' + (city === 'makkah' ? 'Makkah' : 'Madinah') + 'Dates');
+        const badge = document.getElementById(city + 'NightsBadge');
+
+        const n = calcNights(inEl.value, outEl.value);
+        if (inEl.value && outEl.value) {
+          if (n <= 0) {
+            errEl.classList.remove('hidden');
+            badge.classList.add('hidden');
+            outEl.classList.add('border-red-500');
+            return false;
+          }
+          errEl.classList.add('hidden');
+          outEl.classList.remove('border-red-500');
+          badge.textContent = `${n} Night${n > 1 ? 's' : ''}`;
+          badge.classList.remove('hidden');
+          return true;
+        }
+        errEl.classList.add('hidden');
+        outEl.classList.remove('border-red-500');
+        badge.classList.add('hidden');
+        return true;
+      }
+
+      function validateForm() {
+        let ok = true, firstErr = null;
+        const nameEl = document.getElementById('customerName');
+        const phoneEl = document.getElementById('customerPhone');
+
+        if (!nameEl.value.trim()) {
+          document.getElementById('errCustomerName').classList.remove('hidden');
+          nameEl.classList.add('border-red-500');
+          ok = false; firstErr = firstErr || nameEl;
+        } else {
+          document.getElementById('errCustomerName').classList.add('hidden');
+          nameEl.classList.remove('border-red-500');
+        }
+
+        if (!phoneEl.value.trim()) {
+          document.getElementById('errCustomerPhone').classList.remove('hidden');
+          phoneEl.classList.add('border-red-500');
+          ok = false; firstErr = firstErr || phoneEl;
+        } else {
+          document.getElementById('errCustomerPhone').classList.add('hidden');
+          phoneEl.classList.remove('border-red-500');
+        }
+
+        if (document.getElementById('incAccommodation').checked) {
+          if (!validateHotelDates('makkah')) { ok = false; firstErr = firstErr || document.getElementById('makkahCheckOut'); }
+          if (!validateHotelDates('madinah')) { ok = false; firstErr = firstErr || document.getElementById('madinahCheckOut'); }
+        }
+
+        if (!ok && firstErr) {
+          firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          firstErr.focus();
+          showToast('Please complete the highlighted required fields.', true);
+        }
+        return ok;
+      }
+
+      function collectPackageData() {
+        const adults = Math.max(0, parseInt(document.getElementById('countAdults').value, 10) || 0);
+        const youth = Math.max(0, parseInt(document.getElementById('countYouth').value, 10) || 0);
+        const children = Math.max(0, parseInt(document.getElementById('countChildren').value, 10) || 0);
+        const rA = Math.max(0, parseFloat(document.getElementById('rateAdult').value) || 0);
+        const rY = Math.max(0, parseFloat(document.getElementById('rateYouth').value) || 0);
+        const rC = Math.max(0, parseFloat(document.getElementById('rateChild').value) || 0);
+
+        const inc = {
+          flights: document.getElementById('incFlights').checked,
+          visas: document.getElementById('incVisas').checked,
+          accommodation: document.getElementById('incAccommodation').checked,
+          transport: document.getElementById('incTransport').checked,
+          support: document.getElementById('incSupport').checked
+        };
+
+        const getHotel = (p) => {
+          const checkIn = document.getElementById(p + 'CheckIn').value;
+          const checkOut = document.getElementById(p + 'CheckOut').value;
+          const n = calcNights(checkIn, checkOut);
+          return {
+            name: document.getElementById(p + 'Name').value.trim(),
+            checkIn, checkOut, nights: n && n > 0 ? n : null,
+            rooms: document.getElementById(p + 'Rooms').value.trim(),
+            meal: document.getElementById(p + 'Meal').value.trim(),
+            roomType: document.getElementById(p + 'RoomType').value.trim(),
+            occupancy: document.getElementById(p + 'Occupancy').value.trim(),
+            address: document.getElementById(p + 'Address').value.trim(),
+            notes: document.getElementById(p + 'Notes').value.trim()
+          };
+        };
+
+        const visaRadio = document.querySelector('input[name="visaType"]:checked');
+
+        return {
+          customer: {
+            name: document.getElementById('customerName').value.trim(),
+            phone: document.getElementById('customerPhone').value.trim(),
+            adults, youth, children, totalPassengers: adults + youth + children
+          },
+          hadithSource: document.getElementById('hadithSource').value.trim(),
+          inclusions: inc,
+          flight: inc.flights ? {
+            images: flightImages,
+            airline: document.getElementById('flightAirline').value.trim(),
+            airlineLogo: customAirlineLogo,
+            flightNumber: document.getElementById('flightNumber').value.trim(),
+            depAirport: document.getElementById('flightDepAirport').value.trim(),
+            destAirport: document.getElementById('flightDestAirport').value.trim(),
+            depTime: document.getElementById('flightDepTime').value,
+            arrTime: document.getElementById('flightArrTime').value,
+            connections: document.getElementById('flightConnections').value.trim(),
+            baggage: document.getElementById('flightBaggage').value.trim(),
+            notes: document.getElementById('flightNotes').value.trim()
+          } : null,
+          visa: inc.visas ? {
+            type: visaRadio ? visaRadio.value : '',
+            validity: document.getElementById('visaValidity').value.trim(),
+            notes: document.getElementById('visaNotes').value.trim()
+          } : null,
+          hotels: inc.accommodation ? { makkah: getHotel('makkah'), madinah: getHotel('madinah') } : null,
+          transport: inc.transport ? transportLegs : [],
+          pricing: {
+            rA, rY, rC,
+            sA: adults * rA, sY: youth * rY, sC: children * rC,
+            grandTotal: (adults * rA) + (youth * rY) + (children * rC)
+          }
+        };
+      }
+
+      // =========================================================================
+      // 7. PREVIEW RENDERER
+      // =========================================================================
+      function openPreview() {
+        if (!validateForm()) return;
+        const d = collectPackageData();
+
+        document.getElementById('previewWatermark').innerHTML =
+          `<img src="${assets.logoDataUrl}" alt="" class="w-96 h-96 object-contain" />`;
+
+        const incLabels = [];
+        if (d.inclusions.flights) incLabels.push('Flights');
+        if (d.inclusions.visas) incLabels.push('Visas');
+        if (d.inclusions.accommodation) incLabels.push('Accommodation in Mecca and Madinah');
+        if (d.inclusions.transport) incLabels.push('Full-loop transportation');
+        if (d.inclusions.support) incLabels.push('24/7 service support');
+
+        const renderHotelCard = (title, imgUrl, h) => {
+          if (!Object.values(h).some(Boolean)) return '';
+          return `
+            <div class="border border-borderSand rounded-xl p-4 bg-ivoryBg/40 flex flex-col sm:flex-row gap-4">
+              <img src="${imgUrl}" alt="${title}" class="w-20 h-20 rounded-xl object-cover border-2 border-goldWarm/70 shrink-0 shadow-xs" />
+              <div class="flex-1 space-y-1.5">
+                <div class="flex items-center justify-between border-b border-borderSand pb-1">
+                  <h4 class="font-display text-base font-bold text-emeraldDeep">${title}</h4>
+                  ${h.nights ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-emeraldDeep text-goldBright font-semibold">${h.nights} Night${h.nights > 1 ? 's' : ''}</span>` : ''}
+                </div>
+                <div class="grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
+                  ${h.name ? `<div class="col-span-2"><span class="text-charcoal/60">Hotel:</span> <strong class="text-emeraldDeep text-sm">${escapeHtml(h.name)}</strong></div>` : ''}
+                  ${h.checkIn ? `<div><span class="text-charcoal/60">Check-in:</span> <strong>${formatDateReadable(h.checkIn)}</strong></div>` : ''}
+                  ${h.checkOut ? `<div><span class="text-charcoal/60">Check-out:</span> <strong>${formatDateReadable(h.checkOut)}</strong></div>` : ''}
+                  ${h.rooms ? `<div><span class="text-charcoal/60">Rooms:</span> <strong>${escapeHtml(h.rooms)}</strong></div>` : ''}
+                  ${h.meal ? `<div><span class="text-charcoal/60">Meal Plan:</span> <strong>${escapeHtml(h.meal)}</strong></div>` : ''}
+                  ${h.roomType ? `<div><span class="text-charcoal/60">Room Type:</span> <strong>${escapeHtml(h.roomType)}</strong></div>` : ''}
+                  ${h.occupancy ? `<div><span class="text-charcoal/60">Occupancy:</span> <strong>${escapeHtml(h.occupancy)}</strong></div>` : ''}
+                  ${h.address ? `<div class="col-span-2"><span class="text-charcoal/60">Address:</span> ${escapeHtml(h.address)}</div>` : ''}
+                  ${h.notes ? `<div class="col-span-2"><span class="text-charcoal/60">Notes:</span> ${escapeHtml(h.notes)}</div>` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        };
+
+        let html = `
+          <!-- Header -->
+          <div class="flex items-center justify-between border-b-2 border-goldWarm pb-3">
+            <div>
+              <h1 class="font-display text-3xl font-bold tracking-widest text-emeraldDark">TAWAF GLOBAL</h1>
+              <p class="text-xs font-bold tracking-[0.2em] uppercase text-goldWarm mt-0.5">PROMOTIONAL UMRAH PACKAGE</p>
+            </div>
+            <img src="${assets.logoDataUrl}" alt="Logo" class="w-16 h-16 rounded-xl object-contain" />
+          </div>
+
+          <!-- Banner -->
+          <div class="rounded-xl overflow-hidden border border-goldWarm/50">
+            <img src="${assets.bannerDataUrl}" alt="Banner" class="w-full h-auto object-cover" />
+          </div>
+
+          <!-- Main Heading -->
+          <div class="bg-emeraldDark text-white text-center py-2.5 px-4 rounded-xl border-b-2 border-goldWarm">
+            <h2 class="font-display text-lg font-bold tracking-widest uppercase">UMRAH TRAVEL ITINERARY</h2>
+          </div>
+
+          <!-- Customer Details -->
+          <div class="border border-borderSand rounded-xl p-4 bg-emeraldSoft/50">
+            <h3 class="font-display text-sm font-bold text-emeraldDeep uppercase tracking-wider border-b border-borderSand pb-1.5 mb-2.5">Customer &amp; Passenger Details</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+              <div><span class="text-charcoal/60 block">Customer Name</span><strong class="text-sm text-emeraldDark">${escapeHtml(d.customer.name)}</strong></div>
+              <div><span class="text-charcoal/60 block">Phone Number</span><strong class="text-sm">${escapeHtml(d.customer.phone)}</strong></div>
+              <div><span class="text-charcoal/60 block">Total Passengers</span><strong class="text-sm text-emeraldDark">${d.customer.totalPassengers}</strong></div>
+              <div><span class="text-charcoal/60">Adults:</span> <strong>${d.customer.adults}</strong></div>
+              <div><span class="text-charcoal/60">Youth:</span> <strong>${d.customer.youth}</strong></div>
+              <div><span class="text-charcoal/60">Children:</span> <strong>${d.customer.children}</strong></div>
+            </div>
+          </div>
+
+          <!-- Hadith -->
+          <div class="bg-emeraldDark text-white rounded-xl py-4 px-6 text-center border-2 border-goldWarm/70 space-y-1.5">
+            <p class="font-display text-xs tracking-widest text-goldBright">The Messenger of Allah ﷺ said:</p>
+            <p class="font-serif italic text-base leading-relaxed">
+              “An ‘Umrah is an expiation for the sins committed between it and the previous ‘Umrah. And the reward for an accepted Hajj is nothing less than Paradise.”
+            </p>
+            ${d.hadithSource ? `<p class="text-[11px] text-goldBright/85">— ${escapeHtml(d.hadithSource)}</p>` : ''}
+          </div>
+
+          <!-- Why Choose Us -->
+          <div class="space-y-2">
+            <h3 class="font-display text-base font-bold text-emeraldDeep border-b border-goldWarm/60 pb-1">Why Choose Us</h3>
+            <ul class="space-y-1.5 text-xs text-charcoal/90 leading-relaxed">
+              ${WHY_CHOOSE_US.map(i => `<li><strong class="text-emeraldDeep">✦ ${i.title}</strong> ${i.text}</li>`).join('')}
+            </ul>
+          </div>
+
+          <!-- Package Inclusions -->
+          ${incLabels.length ? `
+          <div class="space-y-2">
+            <h3 class="font-display text-base font-bold text-emeraldDeep border-b border-goldWarm/60 pb-1">Package Inclusions</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              ${incLabels.map(l => `<div class="flex items-center gap-2"><span class="text-emeraldDeep font-bold">✓</span><span class="font-medium">${l}</span></div>`).join('')}
+            </div>
+          </div>` : ''}
+        `;
+
+        // Flight & Accommodation Details Section
+        const hasFlightInfo = d.flight && (
+          d.flight.images.length > 0 || d.flight.airline || d.flight.flightNumber ||
+          d.flight.depAirport || d.flight.destAirport || d.flight.depTime ||
+          d.flight.arrTime || d.flight.connections || d.flight.baggage || d.flight.notes
+        );
+        const hasHotels = d.hotels && (Object.values(d.hotels.makkah).some(Boolean) || Object.values(d.hotels.madinah).some(Boolean));
+
+        if (hasFlightInfo || hasHotels) {
+          html += `
+            <div class="bg-emeraldDark text-white text-center py-2 px-4 rounded-xl border-b-2 border-goldWarm">
+              <h2 class="font-display text-base font-bold tracking-widest uppercase">FLIGHT &amp; ACCOMMODATION DETAILS</h2>
+            </div>
+          `;
+        }
+
+        if (hasFlightInfo) {
+          const f = d.flight;
+          const matched = matchAirline(f.airline);
+          const badge = f.airlineLogo
+            ? `<img src="${f.airlineLogo}" class="h-6 w-auto object-contain" />`
+            : matched ? `<span style="background:${matched.color}" class="text-white text-[10px] font-bold px-2 py-0.5 rounded">${matched.code}</span>` : '';
+
+          const hasText = f.airline || f.flightNumber || f.depAirport || f.destAirport || f.depTime || f.arrTime || f.connections || f.baggage || f.notes;
+          html += `<div class="space-y-3"><h3 class="font-display text-base font-bold text-emeraldDeep">Flight Details</h3>`;
+          if (hasText) {
+            html += `
+              <div class="border border-borderSand rounded-xl p-4 bg-ivoryBg/40 space-y-2 text-xs">
+                ${(f.airline || f.flightNumber) ? `<div class="flex items-center gap-2 border-b border-borderSand pb-1.5">${badge}<strong class="text-sm text-emeraldDeep">${escapeHtml(f.airline)}</strong> ${f.flightNumber ? `<span class="text-charcoal/70">(${escapeHtml(f.flightNumber)})</span>` : ''}</div>` : ''}
+                <div class="grid grid-cols-2 gap-2">
+                  ${f.depAirport ? `<div><span class="text-charcoal/60">Departure:</span> <strong>${escapeHtml(f.depAirport)}</strong></div>` : ''}
+                  ${f.destAirport ? `<div><span class="text-charcoal/60">Destination:</span> <strong>${escapeHtml(f.destAirport)}</strong></div>` : ''}
+                  ${f.depTime ? `<div><span class="text-charcoal/60">Departs:</span> <strong>${formatDateTimeReadable(f.depTime)}</strong></div>` : ''}
+                  ${f.arrTime ? `<div><span class="text-charcoal/60">Arrives:</span> <strong>${formatDateTimeReadable(f.arrTime)}</strong></div>` : ''}
+                  ${f.connections ? `<div><span class="text-charcoal/60">Connections:</span> ${escapeHtml(f.connections)}</div>` : ''}
+                  ${f.baggage ? `<div><span class="text-charcoal/60">Baggage:</span> ${escapeHtml(f.baggage)}</div>` : ''}
+                  ${f.notes ? `<div class="col-span-2"><span class="text-charcoal/60">Notes:</span> ${escapeHtml(f.notes)}</div>` : ''}
+                </div>
+              </div>
+            `;
+          }
+          f.images.forEach(img => {
+            html += `<div class="rounded-xl border border-borderSand p-2 bg-white text-center"><img src="${img.dataUrl}" class="max-w-full max-h-96 mx-auto object-contain rounded" /></div>`;
+          });
+          html += `</div>`;
+        }
+
+        if (hasHotels) {
+          html += `<div class="space-y-3">
+            ${renderHotelCard('Makkah Hotel', assets.kaabaDataUrl, d.hotels.makkah)}
+            ${renderHotelCard('Madinah Hotel', assets.madinahDataUrl, d.hotels.madinah)}
+          </div>`;
+        }
+
+        if (d.visa) {
+          html += `
+            <div class="border border-borderSand rounded-xl p-4 bg-ivoryBg/40 space-y-1 text-xs">
+              <h3 class="font-display text-base font-bold text-emeraldDeep border-b border-borderSand pb-1 mb-2">Visa Details</h3>
+              ${d.visa.type ? `<div><span class="text-charcoal/60">Visa Type:</span> <strong>${escapeHtml(d.visa.type)}</strong></div>` : ''}
+              ${d.visa.validity ? `<div><span class="text-charcoal/60">Validity:</span> ${escapeHtml(d.visa.validity)}</div>` : ''}
+              ${d.visa.notes ? `<div><span class="text-charcoal/60">Notes:</span> ${escapeHtml(d.visa.notes)}</div>` : ''}
+            </div>
+          `;
+        }
+
+        if (d.transport.length > 0) {
+          html += `
+            <div class="space-y-2">
+              <h3 class="font-display text-base font-bold text-emeraldDeep border-b border-goldWarm/60 pb-1">Full-Loop Transportation</h3>
+              <table class="w-full text-xs border-collapse border border-borderSand">
+                <thead><tr class="bg-emeraldDark text-white"><th class="p-2 text-left">Route</th><th class="p-2 text-left">Vehicle</th><th class="p-2 text-left">Date / Time</th><th class="p-2 text-left">Notes</th></tr></thead>
+                <tbody class="divide-y divide-borderSand">
+                  ${d.transport.map(t => `<tr><td class="p-2 font-semibold">${escapeHtml(t.route)}</td><td class="p-2">${escapeHtml(t.vehicle)}</td><td class="p-2">${[formatDateReadable(t.date), t.pickupTime].filter(Boolean).join(' • ') || '—'}</td><td class="p-2">${escapeHtml(t.notes) || '—'}</td></tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+
+        // Price Summary
+        html += `
+          <div class="space-y-2">
+            <h3 class="font-display text-base font-bold text-emeraldDeep border-b border-goldWarm/60 pb-1">Price Summary (USD)</h3>
+            <table class="w-full text-xs border-collapse border border-borderSand">
+              <thead><tr class="bg-emeraldDark text-white"><th class="p-2 text-left">Category</th><th class="p-2 text-center">Passengers</th><th class="p-2 text-right">Rate (USD)</th><th class="p-2 text-right">Subtotal</th></tr></thead>
+              <tbody class="divide-y divide-borderSand">
+                ${d.customer.adults > 0 ? `<tr><td class="p-2 font-semibold">Adults</td><td class="p-2 text-center">${d.customer.adults}</td><td class="p-2 text-right">${formatUSD(d.pricing.rA)}</td><td class="p-2 text-right font-bold">${formatUSD(d.pricing.sA)}</td></tr>` : ''}
+                ${d.customer.youth > 0 ? `<tr><td class="p-2 font-semibold">Youth</td><td class="p-2 text-center">${d.customer.youth}</td><td class="p-2 text-right">${formatUSD(d.pricing.rY)}</td><td class="p-2 text-right font-bold">${formatUSD(d.pricing.sY)}</td></tr>` : ''}
+                ${d.customer.children > 0 ? `<tr><td class="p-2 font-semibold">Children</td><td class="p-2 text-center">${d.customer.children}</td><td class="p-2 text-right">${formatUSD(d.pricing.rC)}</td><td class="p-2 text-right font-bold">${formatUSD(d.pricing.sC)}</td></tr>` : ''}
+              </tbody>
+              <tfoot>
+                <tr class="bg-emeraldSoft font-bold text-emeraldDark border-t-2 border-goldWarm">
+                  <td class="p-2.5">Total Package Price</td>
+                  <td class="p-2.5 text-center">${d.customer.totalPassengers}</td>
+                  <td></td>
+                  <td class="p-2.5 text-right text-sm">${formatUSD(d.pricing.grandTotal)}</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        `;
+
+        // Mandatory Terms & Conditions
+        html += `
+          <div class="space-y-2 pt-2">
+            <h3 class="font-display text-base font-bold text-emeraldDeep border-b border-goldWarm/60 pb-1">05 Terms and Conditions:</h3>
+            <ul class="space-y-1.5 text-[11px] leading-relaxed text-charcoal/90 list-disc pl-4">
+              ${MANDATORY_TERMS.map(clause => `<li>${escapeHtml(clause)}</li>`).join('')}
+            </ul>
+          </div>
+        `;
+
+        document.getElementById('previewContent').innerHTML = html;
+        document.getElementById('previewModal').classList.remove('hidden');
+      }
+
+      // =========================================================================
+      // 8. HIGH-DPI HADITH CANVAS RENDERER (Clean ﷺ ligature in PDF)
+      // =========================================================================
+      function renderHadithToImage(sourceText) {
+        const scale = 3, w = 680, h = sourceText ? 148 : 126;
+        const canvas = document.createElement('canvas');
+        canvas.width = w * scale;
+        canvas.height = h * scale;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(scale, scale);
+
+        // Deep emerald gradient card
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, '#062D1F');
+        grad.addColorStop(1, '#0A422E');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.roundRect(0, 0, w, h, 10);
+        ctx.fill();
+
+        ctx.strokeStyle = '#C99A3B';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(2, 2, w - 4, h - 4, 9);
+        ctx.stroke();
+
+        ctx.fillStyle = '#E5C169';
+        ctx.font = 'bold 14px Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('The Messenger of Allah \uFDFA said:', w / 2, 30);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'italic 15.5px Georgia, serif';
+        ctx.fillText('“An ‘Umrah is an expiation for the sins committed between it and the previous ‘Umrah.', w / 2, 62);
+        ctx.fillText('And the reward for an accepted Hajj is nothing less than Paradise.”', w / 2, 88);
+
+        if (sourceText) {
+          ctx.fillStyle = '#E5C169';
+          ctx.font = '12px sans-serif';
+          ctx.fillText('— ' + sourceText, w / 2, 118);
+        }
+        return { dataUrl: canvas.toDataURL('image/png'), width: w, height: h };
+      }
+
+      // =========================================================================
+      // 9. CLIENT-SIDE MULTI-PAGE PDF GENERATOR (jsPDF)
+      // =========================================================================
+      function generatePdf() {
+        if (!validateForm()) return;
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          showToast('PDF engine is still loading. Please try again.', true);
+          return;
+        }
+
+        const d = collectPackageData();
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+        const pageW = 210, pageH = 297, margin = 14, contentW = pageW - margin * 2;
+        const maxY = pageH - 18;
+
+        const C_DARK = [6, 45, 31];
+        const C_EMERALD = [10, 66, 46];
+        const C_GOLD = [201, 154, 59];
+        const C_SOFT = [239, 245, 242];
+        const C_IVORY = [250, 248, 243];
+        const C_BORDER = [229, 222, 201];
+        const C_INK = [27, 38, 34];
+        const C_MUTED = [95, 108, 102];
+
+        let y = margin;
+
+        function decoratePage(isFirst) {
+          // Centered subtle watermark on EVERY page
+          if (assets.logoWatermarkDataUrl) {
+            const wm = 112;
+            doc.addImage(assets.logoWatermarkDataUrl, 'PNG', (pageW - wm) / 2, (pageH - wm) / 2, wm, wm);
+          }
+          // Corner logo on EVERY page
+          if (assets.logoDataUrl) {
+            doc.addImage(assets.logoDataUrl, 'PNG', pageW - margin - 14, 7.5, 14, 14);
+          }
+          if (!isFirst) {
+            doc.setFont('times', 'bold');
+            doc.setFontSize(12);
+            doc.setTextColor(...C_DARK);
+            doc.text('TAWAF GLOBAL', margin, 14);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(7.5);
+            doc.setTextColor(...C_GOLD);
+            doc.text('PROMOTIONAL UMRAH PACKAGE', margin, 18.5);
+            doc.setDrawColor(...C_GOLD);
+            doc.setLineWidth(0.45);
+            doc.line(margin, 23.5, pageW - margin, 23.5);
+          }
+        }
+
+        function addNewPage() {
+          doc.addPage();
+          decoratePage(false);
+          y = 29;
+        }
+
+        function ensureSpace(h) {
+          if (y + h > maxY) addNewPage();
+        }
+
+        function drawTitleBar(text) {
+          ensureSpace(13);
+          doc.setFillColor(...C_DARK);
+          doc.roundedRect(margin, y, contentW, 9.5, 1.5, 1.5, 'F');
+          doc.setDrawColor(...C_GOLD);
+          doc.setLineWidth(0.6);
+          doc.line(margin, y + 9.5, margin + contentW, y + 9.5);
+          doc.setFont('times', 'bold');
+          doc.setFontSize(11.5);
+          doc.setTextColor(255, 255, 255);
+          doc.text(text, pageW / 2, y + 6.4, { align: 'center' });
+          y += 13;
+        }
+
+        function drawHeading(text) {
+          ensureSpace(10);
+          doc.setFont('times', 'bold');
+          doc.setFontSize(12.5);
+          doc.setTextColor(...C_EMERALD);
+          doc.text(text, margin, y + 4.5);
+          doc.setDrawColor(...C_GOLD);
+          doc.setLineWidth(0.4);
+          doc.line(margin, y + 6.3, margin + contentW, y + 6.3);
+          y += 9.5;
+        }
+
+        // ==================== PAGE 1 HEADER & BANNER ====================
+        decoratePage(true);
+
+        doc.setFont('times', 'bold');
+        doc.setFontSize(22);
+        doc.setTextColor(...C_DARK);
+        doc.text('TAWAF GLOBAL', margin, 15.5);
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(8.5);
+        doc.setTextColor(...C_GOLD);
+        doc.text('PROMOTIONAL UMRAH PACKAGE', margin, 20.5);
+        y = 24.5;
+
+        if (assets.bannerDataUrl) {
+          const bH = Math.min(46, contentW * (assets.bannerHeight / assets.bannerWidth));
+          doc.addImage(assets.bannerDataUrl, 'PNG', margin, y, contentW, bH);
+          y += bH + 4.5;
+        }
+
+        drawTitleBar('UMRAH TRAVEL ITINERARY');
+
+        // ==================== CUSTOMER DETAILS ====================
+        ensureSpace(28);
+        doc.setFillColor(...C_SOFT);
+        doc.setDrawColor(...C_BORDER);
+        doc.roundedRect(margin, y, contentW, 24, 2, 2, 'FD');
+
+        doc.setFont('times', 'bold');
+        doc.setFontSize(10.5);
+        doc.setTextColor(...C_EMERALD);
+        doc.text('Customer & Passenger Details', margin + 4, y + 5.8);
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.8);
+        doc.setTextColor(...C_MUTED);
+        doc.text('Customer Name:', margin + 4, y + 12.5);
+        doc.text('Phone Number:', margin + 96, y + 12.5);
+        doc.text('Passengers:', margin + 4, y + 19.5);
+
+        doc.setFont('helvetica', 'bold');
+        doc.setTextColor(...C_INK);
+        doc.text(d.customer.name, margin + 31, y + 12.5);
+        doc.text(d.customer.phone, margin + 121, y + 12.5);
+        doc.text(
+          `Total: ${d.customer.totalPassengers}  (Adults: ${d.customer.adults}, Youth: ${d.customer.youth}, Children: ${d.customer.children})`,
+          margin + 25, y + 19.5
+        );
+        y += 28;
+
+        // ==================== HADITH ====================
+        const hImg = renderHadithToImage(d.hadithSource);
+        const hPdfH = contentW * (hImg.height / hImg.width);
+        ensureSpace(hPdfH + 5);
+        doc.addImage(hImg.dataUrl, 'PNG', margin, y, contentW, hPdfH);
+        y += hPdfH + 5;
+
+        // ==================== WHY CHOOSE US ====================
+        drawHeading('Why Choose Us');
+        WHY_CHOOSE_US.forEach(item => {
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(8.8);
+          const lines = doc.splitTextToSize(`• ${item.title} ${item.text}`, contentW - 2);
+          const bh = lines.length * 4.2 + 1.5;
+          ensureSpace(bh);
+          doc.setTextColor(...C_INK);
+          doc.text(lines, margin + 1, y + 3.4);
+          y += bh;
+        });
+        y += 3;
+
+        // ==================== PACKAGE INCLUSIONS ====================
+        const incList = [];
+        if (d.inclusions.flights) incList.push('Flights');
+        if (d.inclusions.visas) incList.push('Visas');
+        if (d.inclusions.accommodation) incList.push('Accommodation in Mecca and Madinah');
+        if (d.inclusions.transport) incList.push('Full-loop transportation');
+        if (d.inclusions.support) incList.push('24/7 service support');
+
+        if (incList.length > 0) {
+          drawHeading('Package Inclusions');
+          doc.setFontSize(9.2);
+          incList.forEach(item => {
+            ensureSpace(5.8);
+            doc.setFont('helvetica', 'bold');
+            doc.setTextColor(...C_EMERALD);
+            doc.text('✓', margin + 2, y + 3.8);
+            doc.setFont('helvetica', 'normal');
+            doc.setTextColor(...C_INK);
+            doc.text(item, margin + 8, y + 3.8);
+            y += 5.4;
+          });
+          y += 4;
+        }
+
+        // ==================== FLIGHT & ACCOMMODATION DETAILS ====================
+        const hasFlight = d.flight && (
+          d.flight.images.length > 0 || d.flight.airline || d.flight.flightNumber ||
+          d.flight.depAirport || d.flight.destAirport || d.flight.depTime ||
+          d.flight.arrTime || d.flight.connections || d.flight.baggage || d.flight.notes
+        );
+        const hasHotels = d.hotels && (Object.values(d.hotels.makkah).some(Boolean) || Object.values(d.hotels.madinah).some(Boolean));
+
+        if (hasFlight || hasHotels) {
+          drawTitleBar('FLIGHT & ACCOMMODATION DETAILS');
+        }
+
+        // Flights
+        if (hasFlight) {
+          drawHeading('Flight Details');
+          const f = d.flight;
+          const rows = [];
+          if (f.depAirport) rows.push(['Departure Airport', f.depAirport]);
+          if (f.destAirport) rows.push(['Destination Airport', f.destAirport]);
+          if (f.depTime) rows.push(['Departure Date & Time', formatDateTimeReadable(f.depTime)]);
+          if (f.arrTime) rows.push(['Arrival Date & Time', formatDateTimeReadable(f.arrTime)]);
+          if (f.connections) rows.push(['Connections / Stopovers', f.connections]);
+          if (f.baggage) rows.push(['Baggage Allowance', f.baggage]);
+          if (f.notes) rows.push(['Flight Notes', f.notes]);
+
+          if (f.airline || f.flightNumber || rows.length > 0) {
+            const cardH = 11 + rows.length * 5.5;
+            ensureSpace(cardH + 4);
+            doc.setFillColor(...C_IVORY);
+            doc.setDrawColor(...C_BORDER);
+            doc.roundedRect(margin, y, contentW, cardH, 1.5, 1.5, 'FD');
+
+            let ix = margin + 4;
+            const m = matchAirline(f.airline);
+            if (f.airlineLogo) {
+              doc.addImage(f.airlineLogo, 'PNG', ix, y + 2, 7, 7);
+              ix += 9;
+            } else if (m) {
+              doc.setFillColor(...C_EMERALD);
+              doc.roundedRect(ix, y + 2.4, 9, 5.4, 1, 1, 'F');
+              doc.setFont('helvetica', 'bold');
+              doc.setFontSize(7.5);
+              doc.setTextColor(255, 255, 255);
+              doc.text(m.code, ix + 4.5, y + 6.1, { align: 'center' });
+              ix += 11;
+            }
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(10);
+            doc.setTextColor(...C_EMERALD);
+            doc.text((f.airline || 'Flight Itinerary') + (f.flightNumber ? ` (${f.flightNumber})` : ''), ix, y + 6.3);
+
+            let ry = y + 12;
+            doc.setFontSize(8.6);
+            rows.forEach(([lbl, val]) => {
+              doc.setFont('helvetica', 'bold');
+              doc.setTextColor(...C_MUTED);
+              doc.text(lbl + ':', margin + 4, ry);
+              doc.setFont('helvetica', 'normal');
+              doc.setTextColor(...C_INK);
+              doc.text(doc.splitTextToSize(String(val), contentW - 48)[0], margin + 44, ry);
+              ry += 5.3;
+            });
+            y += cardH + 4;
+          }
+
+          // Pasted/Cropped Flight Screenshots
+          f.images.forEach(img => {
+            const aspect = img.height / img.width;
+            let iw = contentW, ih = iw * aspect;
+            const maxAllowedH = maxY - 34;
+            if (ih > maxAllowedH) { ih = maxAllowedH; iw = ih / aspect; }
+            ensureSpace(ih + 5);
+            doc.addImage(img.dataUrl, 'PNG', margin + (contentW - iw) / 2, y, iw, ih);
+            y += ih + 5;
+          });
+        }
+
+        // Hotels (with Kaaba & Masjid-e-Nabawi illustrations)
+        function drawHotelPdfCard(title, badgeImg, h) {
+          const rows = [];
+          if (h.name) rows.push(['Hotel Name', h.name]);
+          if (h.checkIn) rows.push(['Check-in Date', formatDateReadable(h.checkIn)]);
+          if (h.checkOut) rows.push(['Check-out Date', formatDateReadable(h.checkOut) + (h.nights ? ` (${h.nights} Night${h.nights > 1 ? 's' : ''})` : '')]);
+          if (h.rooms) rows.push(['Rooms', h.rooms]);
+          if (h.meal) rows.push(['Meal Plan', h.meal]);
+          if (h.roomType) rows.push(['Room Type', h.roomType]);
+          if (h.occupancy) rows.push(['Occupancy', h.occupancy]);
+          if (h.address) rows.push(['Address', h.address]);
+          if (h.notes) rows.push(['Notes', h.notes]);
+          if (rows.length === 0) return;
+
+          const cardH = Math.max(30, 12 + rows.length * 5.3);
+          ensureSpace(cardH + 5);
+
+          doc.setFillColor(...C_IVORY);
+          doc.setDrawColor(...C_BORDER);
+          doc.roundedRect(margin, y, contentW, cardH, 2, 2, 'FD');
+
+          // Miniature Kaaba / Masjid-e-Nabawi illustration
+          doc.addImage(badgeImg, 'PNG', margin + 3.5, y + 3.5, 22, 22);
+
+          const tx = margin + 29;
+          doc.setFont('times', 'bold');
+          doc.setFontSize(11.5);
+          doc.setTextColor(...C_EMERALD);
+          doc.text(title, tx, y + 7.5);
+
+          let ry = y + 13;
+          doc.setFontSize(8.6);
+          rows.forEach(([lbl, val]) => {
+            doc.setFont('helvetica', 'bold');
+            doc.setTextColor(...C_MUTED);
+            doc.text(lbl + ':', tx, ry);
+            doc.setFont('helvetica', 'normal');
+            doc.setTextColor(...C_INK);
+            doc.text(doc.splitTextToSize(String(val), contentW - 64)[0], tx + 32, ry);
+            ry += 5.1;
+          });
+
+          y += cardH + 5;
+        }
+
+        if (d.hotels) {
+          drawHotelPdfCard('Makkah Hotel', assets.kaabaDataUrl, d.hotels.makkah);
+          drawHotelPdfCard('Madinah Hotel', assets.madinahDataUrl, d.hotels.madinah);
+        }
+
+        // ==================== VISA ====================
+        if (d.visa) {
+          drawHeading('Visa Details');
+          const vr = [];
+          if (d.visa.type) vr.push(['Visa Type', d.visa.type]);
+          if (d.visa.validity) vr.push(['Validity Details', d.visa.validity]);
+          if (d.visa.notes) vr.push(['Notes', d.visa.notes]);
+          vr.forEach(([l, v]) => {
+            const lines = doc.splitTextToSize(String(v), contentW - 36);
+            const h = lines.length * 4.4 + 1.5;
+            ensureSpace(h);
+            doc.setFont('helvetica', 'bold'); doc.setFontSize(8.8); doc.setTextColor(...C_MUTED);
+            doc.text(l + ':', margin, y + 3.5);
+            doc.setFont('helvetica', 'normal'); doc.setTextColor(...C_INK);
+            doc.text(lines, margin + 34, y + 3.5);
+            y += h;
+          });
+          y += 4;
+        }
+
+        // ==================== TRANSPORTATION ====================
+        if (d.transport.length > 0) {
+          drawHeading('Full-Loop Transportation');
+          ensureSpace(12);
+          doc.setFillColor(...C_DARK);
+          doc.rect(margin, y, contentW, 7.5, 'F');
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor(255, 255, 255);
+          doc.text('Route', margin + 2.5, y + 5);
+          doc.text('Vehicle', margin + 58, y + 5);
+          doc.text('Date / Time', margin + 94, y + 5);
+          doc.text('Notes', margin + 132, y + 5);
+          y += 7.5;
+
+          doc.setFont('helvetica', 'normal'); doc.setFontSize(8.4);
+          d.transport.forEach((t, idx) => {
+            const dt = [formatDateReadable(t.date), t.pickupTime].filter(Boolean).join(' ') || '—';
+            const nLines = doc.splitTextToSize(t.notes || '—', contentW - 134);
+            const rh = Math.max(7, nLines.length * 4.2 + 2.5);
+            ensureSpace(rh);
+            if (idx % 2 === 1) { doc.setFillColor(...C_SOFT); doc.rect(margin, y, contentW, rh, 'F'); }
+            doc.setDrawColor(...C_BORDER); doc.rect(margin, y, contentW, rh, 'S');
+            doc.setTextColor(...C_INK);
+            doc.text(t.route, margin + 2.5, y + 4.8);
+            doc.text(t.vehicle, margin + 58, y + 4.8);
+            doc.text(dt, margin + 94, y + 4.8);
+            doc.text(nLines, margin + 132, y + 4.8);
+            y += rh;
+          });
+          y += 6;
+        }
+
+        // ==================== PRICE SUMMARY ====================
+        drawHeading('Price Summary (USD)');
+        ensureSpace(34);
+        doc.setFillColor(...C_DARK);
+        doc.rect(margin, y, contentW, 8, 'F');
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(8.6); doc.setTextColor(255, 255, 255);
+        doc.text('Category', margin + 3, y + 5.3);
+        doc.text('Passengers', margin + 75, y + 5.3, { align: 'center' });
+        doc.text('Rate per Person', margin + 128, y + 5.3, { align: 'right' });
+        doc.text('Subtotal (USD)', margin + contentW - 3, y + 5.3, { align: 'right' });
+        y += 8;
+
+        const pRows = [];
+        if (d.customer.adults > 0) pRows.push(['Adults', d.customer.adults, d.pricing.rA, d.pricing.sA]);
+        if (d.customer.youth > 0) pRows.push(['Youth', d.customer.youth, d.pricing.rY, d.pricing.sY]);
+        if (d.customer.children > 0) pRows.push(['Children', d.customer.children, d.pricing.rC, d.pricing.sC]);
+
+        doc.setFontSize(8.8);
+        pRows.forEach(([cat, cnt, rate, sub]) => {
+          ensureSpace(7.5);
+          doc.setDrawColor(...C_BORDER); doc.rect(margin, y, contentW, 7.5, 'S');
+          doc.setFont('helvetica', 'normal'); doc.setTextColor(...C_INK);
+          doc.text(cat, margin + 3, y + 5);
+          doc.text(String(cnt), margin + 75, y + 5, { align: 'center' });
+          doc.text(formatUSD(rate), margin + 128, y + 5, { align: 'right' });
+          doc.setFont('helvetica', 'bold');
+          doc.text(formatUSD(sub), margin + contentW - 3, y + 5, { align: 'right' });
+          y += 7.5;
+        });
+
+        ensureSpace(10);
+        doc.setFillColor(...C_SOFT);
+        doc.setDrawColor(...C_GOLD);
+        doc.setLineWidth(0.55);
+        doc.rect(margin, y, contentW, 9, 'FD');
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.setTextColor(...C_DARK);
+        doc.text('Total Package Price', margin + 3, y + 6);
+        doc.text(String(d.customer.totalPassengers), margin + 75, y + 6, { align: 'center' });
+        doc.text(formatUSD(d.pricing.grandTotal), margin + contentW - 3, y + 6, { align: 'right' });
+        y += 14;
+
+        // ==================== MANDATORY TERMS & CONDITIONS ====================
+        drawHeading('05 Terms and Conditions:');
+        const C_TERMS_GOLD = [184, 138, 44];
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.2);
+        doc.setTextColor(...C_TERMS_GOLD);
+
+        MANDATORY_TERMS.forEach(clause => {
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(8.2);
+          doc.setTextColor(...C_TERMS_GOLD);
+          const wrapped = doc.splitTextToSize('• ' + clause, contentW - 1);
+          wrapped.forEach((line, i) => {
+            ensureSpace(4.2);
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(8.2);
+            doc.setTextColor(...C_TERMS_GOLD);
+            doc.text(line, margin + (i === 0 ? 0 : 2.5), y + 3.4);
+            y += 4.0;
+          });
+          y += 1.4;
+        });
+
+        // ==================== FOOTERS & PAGE NUMBERS ====================
+        const totalPages = doc.internal.getNumberOfPages();
+        for (let p = 1; p <= totalPages; p++) {
+          doc.setPage(p);
+          doc.setDrawColor(...C_GOLD);
+          doc.setLineWidth(0.35);
+          doc.line(margin, pageH - 12.5, pageW - margin, pageH - 12.5);
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(7.8);
+          doc.setTextColor(...C_MUTED);
+          doc.text('TAWAF GLOBAL — PROMOTIONAL UMRAH PACKAGE', margin, pageH - 8);
+          doc.text(`Page ${p} of ${totalPages}`, pageW - margin, pageH - 8, { align: 'right' });
+        }
+
+        const safeName = d.customer.name.replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '');
+        doc.save(`Tawaf_Global_Promotional_Umrah_Package_${safeName || 'Itinerary'}.pdf`);
+        showToast('Print-ready PDF downloaded!');
+      }
+
+      // =========================================================================
+      // 10. EVENT BINDINGS
+      // =========================================================================
+      function bindEvents() {
+        // Collapsibles
+        const toggle = (btn, body, chev) => {
+          document.getElementById(btn).addEventListener('click', () => {
+            document.getElementById(body).classList.toggle('hidden');
+            document.getElementById(chev).classList.toggle('rotate-180');
+          });
+        };
+        toggle('toggleIntroPanel', 'introPanelBody', 'introChevron');
+        toggle('toggleFlightTextFields', 'flightTextFieldsBody', 'flightTextChevron');
+
+        document.querySelectorAll('.hotel-accordion-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.getElementById(btn.dataset.target).classList.toggle('hidden');
+            btn.querySelector('svg').classList.toggle('rotate-180');
+          });
+        });
+
+        // Modals
+        document.getElementById('btnOpenAssetsModal').addEventListener('click', () => document.getElementById('assetsModal').classList.remove('hidden'));
+        document.getElementById('btnCloseAssetsModal').addEventListener('click', () => document.getElementById('assetsModal').classList.add('hidden'));
+        document.getElementById('btnOpenHostingModal').addEventListener('click', () => document.getElementById('hostingModal').classList.remove('hidden'));
+        document.getElementById('btnCloseHostingModal').addEventListener('click', () => document.getElementById('hostingModal').classList.add('hidden'));
+
+        // Optional custom Banner & Logo replacement
+        document.getElementById('inputBannerFile').addEventListener('change', async (e) => {
+          const f = e.target.files[0]; if (!f) return;
+          const res = await readImageBlob(f);
+          assets.bannerDataUrl = res.dataUrl;
+          assets.bannerWidth = res.width;
+          assets.bannerHeight = res.height;
+          renderBrandUI();
+          showToast('Custom banner applied.');
+        });
+        document.getElementById('btnResetBanner').addEventListener('click', () => {
+          assets.bannerDataUrl = createBuiltInBanner();
+          assets.bannerWidth = 1400; assets.bannerHeight = 460;
+          renderBrandUI();
+          showToast('Built-in banner restored.');
+        });
+        document.getElementById('inputLogoFile').addEventListener('change', async (e) => {
+          const f = e.target.files[0]; if (!f) return;
+          const res = await readImageBlob(f);
+          assets.logoDataUrl = res.dataUrl;
+          assets.logoWatermarkDataUrl = await createWatermarkFromLogo(res.dataUrl);
+          renderBrandUI();
+          showToast('Custom logo applied.');
+        });
+        document.getElementById('btnResetLogo').addEventListener('click', async () => {
+          assets.logoDataUrl = createBuiltInLogo();
+          assets.logoWatermarkDataUrl = await createWatermarkFromLogo(assets.logoDataUrl);
+          renderBrandUI();
+          showToast('Built-in logo restored.');
+        });
+
+        // Inclusions toggle
+        const syncSections = () => {
+          document.getElementById('sectionFlights').classList.toggle('hidden', !document.getElementById('incFlights').checked);
+          document.getElementById('sectionVisas').classList.toggle('hidden', !document.getElementById('incVisas').checked);
+          document.getElementById('sectionAccommodation').classList.toggle('hidden', !document.getElementById('incAccommodation').checked);
+          const tOn = document.getElementById('incTransport').checked;
+          document.getElementById('sectionTransport').classList.toggle('hidden', !tOn);
+          if (tOn && transportLegs.length === 0) addTransportLeg();
+        };
+        ['incFlights', 'incVisas', 'incAccommodation', 'incTransport', 'incSupport'].forEach(id => {
+          document.getElementById(id).addEventListener('change', syncSections);
+        });
+
+        // Direct Paste for Flight Screenshots (works on paste zone or anywhere in flight section)
+        document.addEventListener('paste', (e) => {
+          if (!document.getElementById('incFlights').checked) return;
+          const items = (e.clipboardData || e.originalEvent?.clipboardData)?.items;
+          if (!items) return;
+          for (const item of items) {
+            if (item.type.startsWith('image/')) {
+              e.preventDefault();
+              addFlightImageFromBlob(item.getAsFile());
+              break;
+            }
+          }
+        });
+
+        // Drag & drop on paste zone
+        const pz = document.getElementById('flightPasteZone');
+        pz.addEventListener('dragover', (e) => { e.preventDefault(); pz.classList.add('ring-4', 'ring-goldWarm/40'); });
+        pz.addEventListener('dragleave', () => pz.classList.remove('ring-4', 'ring-goldWarm/40'));
+        pz.addEventListener('drop', (e) => {
+          e.preventDefault();
+          pz.classList.remove('ring-4', 'ring-goldWarm/40');
+          Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/')).forEach(addFlightImageFromBlob);
+        });
+        document.getElementById('inputFlightFile').addEventListener('change', (e) => {
+          Array.from(e.target.files).forEach(addFlightImageFromBlob);
+          e.target.value = '';
+        });
+
+        // Gallery Crop & Remove buttons
+        document.getElementById('flightImagesGallery').addEventListener('click', (e) => {
+          if (e.target.dataset.cropImg) openCropModal(Number(e.target.dataset.cropImg));
+          if (e.target.dataset.removeImg) {
+            flightImages = flightImages.filter(x => x.id !== Number(e.target.dataset.removeImg));
+            renderFlightImagesGallery();
+          }
+        });
+
+        // Cropper canvas mouse & touch events
+        const cCanvas = document.getElementById('cropCanvas');
+        const startDrag = (cx, cy) => {
+          isDraggingCrop = true;
+          cropStart = getCanvasCoords(cCanvas, cx, cy);
+          cropRect = { x: cropStart.x, y: cropStart.y, w: 0, h: 0 };
+        };
+        const moveDrag = (cx, cy) => {
+          if (!isDraggingCrop) return;
+          const cur = getCanvasCoords(cCanvas, cx, cy);
+          cropRect = {
+            x: Math.min(cropStart.x, cur.x),
+            y: Math.min(cropStart.y, cur.y),
+            w: Math.abs(cur.x - cropStart.x),
+            h: Math.abs(cur.y - cropStart.y)
+          };
+          document.getElementById('cropDimsLabel').textContent = `Selection: ${Math.round(cropRect.w)} × ${Math.round(cropRect.h)}px`;
+          drawCropCanvas();
+        };
+        const endDrag = () => { isDraggingCrop = false; };
+
+        cCanvas.addEventListener('mousedown', (e) => startDrag(e.clientX, e.clientY));
+        window.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY));
+        window.addEventListener('mouseup', endDrag);
+        cCanvas.addEventListener('touchstart', (e) => { e.preventDefault(); startDrag(e.touches[0].clientX, e.touches[0].clientY); });
+        cCanvas.addEventListener('touchmove', (e) => { e.preventDefault(); moveDrag(e.touches[0].clientX, e.touches[0].clientY); });
+        cCanvas.addEventListener('touchend', endDrag);
+
+        document.getElementById('btnApplyCrop').addEventListener('click', applyCrop);
+        document.getElementById('btnCancelCrop').addEventListener('click', () => document.getElementById('cropModal').classList.add('hidden'));
+        document.getElementById('btnCloseCrop').addEventListener('click', () => document.getElementById('cropModal').classList.add('hidden'));
+
+        // Optional custom airline logo
+        document.getElementById('inputAirlineLogo').addEventListener('change', async (e) => {
+          const f = e.target.files[0]; if (!f) return;
+          const res = await readImageBlob(f);
+          customAirlineLogo = res.dataUrl;
+          document.getElementById('airlineLogoImg').src = customAirlineLogo;
+          document.getElementById('airlineLogoPreview').classList.remove('hidden');
+          document.getElementById('airlineLogoPreview').classList.add('flex');
+        });
+        document.getElementById('btnClearAirlineLogo').addEventListener('click', () => {
+          customAirlineLogo = null;
+          document.getElementById('inputAirlineLogo').value = '';
+          document.getElementById('airlineLogoPreview').classList.add('hidden');
+        });
+
+        // Transport
+        document.getElementById('btnAddTransport').addEventListener('click', addTransportLeg);
+        document.getElementById('transportContainer').addEventListener('input', (e) => {
+          const id = Number(e.target.dataset.transportId), field = e.target.dataset.field;
+          const leg = transportLegs.find(x => x.id === id);
+          if (leg && field) leg[field] = e.target.value;
+        });
+        document.getElementById('transportContainer').addEventListener('click', (e) => {
+          if (e.target.dataset.removeTransport) {
+            transportLegs = transportLegs.filter(x => x.id !== Number(e.target.dataset.removeTransport));
+            renderTransportLegs();
+          }
+        });
+
+        // Live calculations & dates
+        ['countAdults', 'countYouth', 'countChildren', 'rateAdult', 'rateYouth', 'rateChild'].forEach(id => {
+          document.getElementById(id).addEventListener('input', recalculateAll);
+        });
+        ['makkahCheckIn', 'makkahCheckOut'].forEach(id => document.getElementById(id).addEventListener('change', () => validateHotelDates('makkah')));
+        ['madinahCheckIn', 'madinahCheckOut'].forEach(id => document.getElementById(id).addEventListener('change', () => validateHotelDates('madinah')));
+
+        // Preview & PDF
+        document.getElementById('btnPreview').addEventListener('click', openPreview);
+        document.getElementById('btnPreviewBottom').addEventListener('click', openPreview);
+        document.getElementById('btnClosePreview').addEventListener('click', () => document.getElementById('previewModal').classList.add('hidden'));
+        document.getElementById('btnPrintBrowser').addEventListener('click', () => window.print());
+
+        document.getElementById('btnDownloadPdf').addEventListener('click', generatePdf);
+        document.getElementById('btnDownloadPdfBottom').addEventListener('click', generatePdf);
+        document.getElementById('btnModalDownloadPdf').addEventListener('click', generatePdf);
+
+        // Clear Form
+        document.getElementById('btnClearForm').addEventListener('click', () => document.getElementById('confirmModal').classList.remove('hidden'));
+        document.getElementById('btnCancelClear').addEventListener('click', () => document.getElementById('confirmModal').classList.add('hidden'));
+        document.getElementById('btnConfirmClear').addEventListener('click', () => {
+          document.getElementById('packageForm').reset();
+          flightImages = [];
+          customAirlineLogo = null;
+          transportLegs = [];
+          document.getElementById('airlineLogoPreview').classList.add('hidden');
+          renderFlightImagesGallery();
+          renderTransportLegs();
+          syncSections();
+          recalculateAll();
+          validateHotelDates('makkah');
+          validateHotelDates('madinah');
+          document.getElementById('confirmModal').classList.add('hidden');
+          showToast('Form cleared for a fresh package.');
+        });
+
+        syncSections();
+      }
+
+      window.addEventListener('DOMContentLoaded', async () => {
+        await initVisualAssets();
+        bindEvents();
+        recalculateAll();
+      });
+    })();
+  </script>
+</body>
+</html>
