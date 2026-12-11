@@ -272,6 +272,17 @@
           </label>
 
           <label class="flex items-center gap-3 p-3.5 rounded-xl border-2 border-borderSand bg-ivoryBg/40 hover:border-goldWarm cursor-pointer transition select-none has-[:checked]:border-emeraldDeep has-[:checked]:bg-emeraldSoft/70">
+            <input type="checkbox" id="incDubaiHotel" class="peer sr-only" />
+            <span class="w-6 h-6 rounded-lg border-2 border-borderSand bg-white peer-checked:bg-emeraldDeep peer-checked:border-emeraldDeep flex items-center justify-center transition shrink-0">
+              <svg class="w-4 h-4 text-goldBright opacity-0 peer-checked:opacity-100 transition" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </span>
+            <div>
+              <span class="block text-sm font-bold text-emeraldDeep">Dubai Hotel</span>
+              <span class="block text-[11px] text-charcoal/65">Dubai hotel stay &amp; details</span>
+            </div>
+          </label>
+
+          <label class="flex items-center gap-3 p-3.5 rounded-xl border-2 border-borderSand bg-ivoryBg/40 hover:border-goldWarm cursor-pointer transition select-none has-[:checked]:border-emeraldDeep has-[:checked]:bg-emeraldSoft/70">
             <input type="checkbox" id="incTransport" class="peer sr-only" />
             <span class="w-6 h-6 rounded-lg border-2 border-borderSand bg-white peer-checked:bg-emeraldDeep peer-checked:border-emeraldDeep flex items-center justify-center transition shrink-0">
               <svg class="w-4 h-4 text-goldBright opacity-0 peer-checked:opacity-100 transition" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
@@ -607,6 +618,72 @@
               <div class="sm:col-span-2">
                 <label class="block text-xs font-medium text-charcoal mb-1">Notes (optional)</label>
                 <textarea id="madinahNotes" rows="2" placeholder="Special requests, distance to Masjid-e-Nabawi, etc." class="w-full px-3.5 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6B: DUBAI HOTEL (Conditional) -->
+      <section id="sectionDubaiHotel" class="hidden bg-white border border-borderSand rounded-2xl shadow-sm p-5 sm:p-6 space-y-5">
+        <div class="border-b border-borderSand pb-3">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-goldWarm">Stopover Stay</span>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-emeraldDeep">Dubai Hotel</h2>
+        </div>
+
+        <div class="border-2 border-borderSand rounded-2xl overflow-hidden">
+          <button type="button" class="hotel-accordion-btn w-full px-4 py-3.5 bg-gradient-to-r from-emeraldSoft to-ivoryBg hover:brightness-98 flex items-center justify-between text-left cursor-pointer" data-target="dubaiHotelBody">
+            <div class="flex items-center gap-3.5">
+              <div id="formDubaiBadge" class="w-12 h-12 rounded-xl overflow-hidden border-2 border-goldWarm/70 shadow-sm shrink-0 bg-emeraldDark"></div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-display text-lg sm:text-xl font-bold text-emeraldDeep">Dubai Hotel</span>
+                  <span id="dubaiNightsBadge" class="hidden text-xs px-2.5 py-0.5 rounded-full bg-emeraldDeep text-goldBright font-semibold"></span>
+                </div>
+                <span class="text-xs text-charcoal/70">City of Dubai, United Arab Emirates</span>
+              </div>
+            </div>
+            <svg class="w-5 h-5 text-emeraldDeep transition-transform rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+
+          <div id="dubaiHotelBody" class="p-4 sm:p-5 bg-white space-y-4 border-t border-borderSand">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-charcoal mb-1">Hotel Name</label>
+                <input type="text" id="dubaiName" placeholder="e.g., Address Downtown Dubai" class="w-full px-3.5 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-charcoal mb-1">Check-in Date</label>
+                <input type="date" id="dubaiCheckIn" class="w-full px-3.5 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-charcoal mb-1">Check-out Date</label>
+                <input type="date" id="dubaiCheckOut" class="w-full px-3.5 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm" />
+                <p id="errDubaiDates" class="hidden text-xs text-red-600 mt-1">Check-out date must be after check-in date.</p>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-charcoal mb-1">Number of Rooms</label>
+                <input type="number" id="dubaiRooms" min="1" step="1" placeholder="e.g., 1" class="w-full px-3.5 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-charcoal mb-1">Meal Plan</label>
+                <input type="text" id="dubaiMeal" list="mealSuggestions" placeholder="e.g., Breakfast Included" class="w-full px-3.5 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-charcoal mb-1">Room Type (optional)</label>
+                <input type="text" id="dubaiRoomType" placeholder="e.g., Deluxe Burj View" class="w-full px-3.5 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-charcoal mb-1">Occupancy (optional)</label>
+                <input type="text" id="dubaiOccupancy" placeholder="e.g., Double / Quad" class="w-full px-3.5 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-medium text-charcoal mb-1">Hotel Address (optional)</label>
+                <input type="text" id="dubaiAddress" placeholder="e.g., Sheikh Mohammed bin Rashid Blvd, Downtown Dubai" class="w-full px-3.5 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-medium text-charcoal mb-1">Notes (optional)</label>
+                <textarea id="dubaiNotes" rows="2" placeholder="Special requests, late arrival, etc." class="w-full px-3.5 py-2 rounded-lg border border-borderSand bg-ivoryBg/30 focus:bg-white focus:border-emeraldDeep outline-none text-sm"></textarea>
               </div>
             </div>
           </div>
@@ -952,7 +1029,8 @@
         logoDataUrl: null,
         logoWatermarkDataUrl: null,
         kaabaDataUrl: null,
-        madinahDataUrl: null
+        madinahDataUrl: null,
+        dubaiDataUrl: null
       };
 
       let flightImages = []; // { id, dataUrl, width, height }
@@ -1403,12 +1481,54 @@
         return canvas.toDataURL('image/png');
       }
 
+      // 6. Detailed Miniature Illustration: Dubai Skyline (Dubai Hotel)
+      function createDubaiIllustration() {
+        const w = 240, h = 240;
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+
+        const sky = ctx.createLinearGradient(0, 0, 0, h);
+        sky.addColorStop(0, '#062D1F');
+        sky.addColorStop(0.6, '#14533C');
+        sky.addColorStop(1, '#E5C169');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = '#0A422E';
+        ctx.fillRect(35, 130, 34, 70);
+        ctx.fillRect(168, 120, 38, 80);
+
+        ctx.fillStyle = '#FAF8F3';
+        ctx.beginPath();
+        ctx.moveTo(112, 200);
+        ctx.lineTo(118, 52);
+        ctx.lineTo(122, 26);
+        ctx.lineTo(126, 52);
+        ctx.lineTo(132, 200);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#E5C169';
+        ctx.fillRect(115, 110, 14, 4);
+        ctx.fillStyle = '#FAF8F3';
+        ctx.fillRect(0, 200, w, 40);
+
+        ctx.strokeStyle = '#C99A3B';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(3, 3, w - 6, h - 6);
+
+        return canvas.toDataURL('image/png');
+      }
+
       async function initVisualAssets() {
         assets.bannerDataUrl = createBuiltInBanner();
         assets.logoDataUrl = createBuiltInLogo();
         assets.logoWatermarkDataUrl = await createWatermarkFromLogo(assets.logoDataUrl);
         assets.kaabaDataUrl = createKaabaIllustration();
         assets.madinahDataUrl = createMadinahIllustration();
+        assets.dubaiDataUrl = createDubaiIllustration();
         renderBrandUI();
       }
 
@@ -1425,6 +1545,8 @@
           `<img src="${assets.kaabaDataUrl}" alt="Holy Kaaba" class="w-full h-full object-cover" />`;
         document.getElementById('formMadinahBadge').innerHTML =
           `<img src="${assets.madinahDataUrl}" alt="Masjid-e-Nabawi" class="w-full h-full object-cover" />`;
+        document.getElementById('formDubaiBadge').innerHTML =
+          `<img src="${assets.dubaiDataUrl}" alt="Dubai" class="w-full h-full object-cover" />`;
       }
 
       // =========================================================================
@@ -1688,8 +1810,10 @@
       function validateHotelDates(city) {
         const inEl = document.getElementById(city + 'CheckIn');
         const outEl = document.getElementById(city + 'CheckOut');
-        const errEl = document.getElementById('err' + (city === 'makkah' ? 'Makkah' : 'Madinah') + 'Dates');
-        const badge = document.getElementById(city + 'NightsBadge');
+        const errMap = { makkah: 'errMakkahDates', madinah: 'errMadinahDates', dubai: 'errDubaiDates' };
+        const badgeMap = { makkah: 'makkahNightsBadge', madinah: 'madinahNightsBadge', dubai: 'dubaiNightsBadge' };
+        const errEl = document.getElementById(errMap[city]);
+        const badge = document.getElementById(badgeMap[city]);
 
         const n = calcNights(inEl.value, outEl.value);
         if (inEl.value && outEl.value) {
@@ -1739,6 +1863,10 @@
           if (!validateHotelDates('madinah')) { ok = false; firstErr = firstErr || document.getElementById('madinahCheckOut'); }
         }
 
+        if (document.getElementById('incDubaiHotel').checked) {
+          if (!validateHotelDates('dubai')) { ok = false; firstErr = firstErr || document.getElementById('dubaiCheckOut'); }
+        }
+
         if (!ok && firstErr) {
           firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
           firstErr.focus();
@@ -1761,6 +1889,7 @@
           rawdah: document.getElementById('incRawdah').checked,
           imamGuide: document.getElementById('incImamGuide').checked,
           accommodation: document.getElementById('incAccommodation').checked,
+          dubaiHotel: document.getElementById('incDubaiHotel').checked,
           transport: document.getElementById('incTransport').checked,
           support: document.getElementById('incSupport').checked
         };
@@ -1816,6 +1945,7 @@
             description: 'Umrah Guide (Imam) and support throughout the whole trip'
           } : null,
           hotels: inc.accommodation ? { makkah: getHotel('makkah'), madinah: getHotel('madinah') } : null,
+          dubaiHotel: inc.dubaiHotel ? getHotel('dubai') : null,
           transport: inc.transport ? transportLegs : [],
           pricing: {
             rA, rY, rC,
@@ -1841,6 +1971,7 @@
         if (d.inclusions.rawdah) incLabels.push('Rawdah permit — Exclusive Complimentary Permit free Rawdah Permit assistance for an enhanced spiritual experience');
         if (d.inclusions.imamGuide) incLabels.push('Umrah Guide (Imam) — Umrah Guide (Imam) and support throughout the whole trip');
         if (d.inclusions.accommodation) incLabels.push('Accommodation in Mecca and Madinah');
+        if (d.inclusions.dubaiHotel) incLabels.push('Dubai Hotel');
         if (d.inclusions.transport) incLabels.push('Full-loop transportation');
         if (d.inclusions.support) incLabels.push('24/7 service support');
 
@@ -1937,8 +2068,9 @@
           d.flight.arrTime || d.flight.connections || d.flight.baggage || d.flight.notes
         );
         const hasHotels = d.hotels && (Object.values(d.hotels.makkah).some(Boolean) || Object.values(d.hotels.madinah).some(Boolean));
+        const hasDubai = d.dubaiHotel && Object.values(d.dubaiHotel).some(Boolean);
 
-        if (hasFlightInfo || hasHotels) {
+        if (hasFlightInfo || hasHotels || hasDubai) {
           html += `
             <div class="bg-emeraldDark text-white text-center py-2 px-4 rounded-xl border-b-2 border-goldWarm">
               <h2 class="font-display text-base font-bold tracking-widest uppercase">FLIGHT &amp; ACCOMMODATION DETAILS</h2>
@@ -1977,10 +2109,11 @@
           html += `</div>`;
         }
 
-        if (hasHotels) {
+        if (hasHotels || hasDubai) {
           html += `<div class="space-y-3">
-            ${renderHotelCard('Makkah Hotel', assets.kaabaDataUrl, d.hotels.makkah)}
-            ${renderHotelCard('Madinah Hotel', assets.madinahDataUrl, d.hotels.madinah)}
+            ${hasHotels ? renderHotelCard('Makkah Hotel', assets.kaabaDataUrl, d.hotels.makkah) : ''}
+            ${hasHotels ? renderHotelCard('Madinah Hotel', assets.madinahDataUrl, d.hotels.madinah) : ''}
+            ${hasDubai ? renderHotelCard('Dubai Hotel', assets.dubaiDataUrl, d.dubaiHotel) : ''}
           </div>`;
         }
 
@@ -2275,6 +2408,7 @@
         if (d.inclusions.rawdah) incList.push('Rawdah permit — Exclusive Complimentary Permit free Rawdah Permit assistance for an enhanced spiritual experience');
         if (d.inclusions.imamGuide) incList.push('Umrah Guide (Imam) — Umrah Guide (Imam) and support throughout the whole trip');
         if (d.inclusions.accommodation) incList.push('Accommodation in Mecca and Madinah');
+        if (d.inclusions.dubaiHotel) incList.push('Dubai Hotel');
         if (d.inclusions.transport) incList.push('Full-loop transportation');
         if (d.inclusions.support) incList.push('24/7 service support');
 
@@ -2303,8 +2437,9 @@
           d.flight.arrTime || d.flight.connections || d.flight.baggage || d.flight.notes
         );
         const hasHotels = d.hotels && (Object.values(d.hotels.makkah).some(Boolean) || Object.values(d.hotels.madinah).some(Boolean));
+        const hasDubai = d.dubaiHotel && Object.values(d.dubaiHotel).some(Boolean);
 
-        if (hasFlight || hasHotels) {
+        if (hasFlight || hasHotels || hasDubai) {
           drawTitleBar('FLIGHT & ACCOMMODATION DETAILS');
         }
 
@@ -2373,7 +2508,7 @@
           });
         }
 
-        // Hotels (with Kaaba & Masjid-e-Nabawi illustrations)
+        // Hotels (with Kaaba, Masjid-e-Nabawi & Dubai illustrations)
         function drawHotelPdfCard(title, badgeImg, h) {
           const rows = [];
           if (h.name) rows.push(['Hotel Name', h.name]);
@@ -2394,7 +2529,7 @@
           doc.setDrawColor(...C_BORDER);
           doc.roundedRect(margin, y, contentW, cardH, 2, 2, 'FD');
 
-          // Miniature Kaaba / Masjid-e-Nabawi illustration
+          // Miniature Kaaba / Masjid-e-Nabawi / Dubai illustration
           doc.addImage(badgeImg, 'PNG', margin + 3.5, y + 3.5, 22, 22);
 
           const tx = margin + 29;
@@ -2421,6 +2556,10 @@
         if (d.hotels) {
           drawHotelPdfCard('Makkah Hotel', assets.kaabaDataUrl, d.hotels.makkah);
           drawHotelPdfCard('Madinah Hotel', assets.madinahDataUrl, d.hotels.madinah);
+        }
+
+        if (hasDubai) {
+          drawHotelPdfCard('Dubai Hotel', assets.dubaiDataUrl, d.dubaiHotel);
         }
 
         // ==================== VISA ====================
@@ -2644,11 +2783,12 @@
           document.getElementById('sectionRawdah').classList.toggle('hidden', !document.getElementById('incRawdah').checked);
           document.getElementById('sectionImamGuide').classList.toggle('hidden', !document.getElementById('incImamGuide').checked);
           document.getElementById('sectionAccommodation').classList.toggle('hidden', !document.getElementById('incAccommodation').checked);
+          document.getElementById('sectionDubaiHotel').classList.toggle('hidden', !document.getElementById('incDubaiHotel').checked);
           const tOn = document.getElementById('incTransport').checked;
           document.getElementById('sectionTransport').classList.toggle('hidden', !tOn);
           if (tOn && transportLegs.length === 0) addTransportLeg();
         };
-        ['incFlights', 'incVisas', 'incRawdah', 'incImamGuide', 'incAccommodation', 'incTransport', 'incSupport'].forEach(id => {
+        ['incFlights', 'incVisas', 'incRawdah', 'incImamGuide', 'incAccommodation', 'incDubaiHotel', 'incTransport', 'incSupport'].forEach(id => {
           document.getElementById(id).addEventListener('change', syncSections);
         });
 
@@ -2756,6 +2896,7 @@
         });
         ['makkahCheckIn', 'makkahCheckOut'].forEach(id => document.getElementById(id).addEventListener('change', () => validateHotelDates('makkah')));
         ['madinahCheckIn', 'madinahCheckOut'].forEach(id => document.getElementById(id).addEventListener('change', () => validateHotelDates('madinah')));
+        ['dubaiCheckIn', 'dubaiCheckOut'].forEach(id => document.getElementById(id).addEventListener('change', () => validateHotelDates('dubai')));
 
         // Preview & PDF
         document.getElementById('btnPreview').addEventListener('click', openPreview);
@@ -2782,6 +2923,7 @@
           recalculateAll();
           validateHotelDates('makkah');
           validateHotelDates('madinah');
+          validateHotelDates('dubai');
           document.getElementById('confirmModal').classList.add('hidden');
           showToast('Form cleared for a fresh package.');
         });
